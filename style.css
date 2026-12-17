@@ -918,3 +918,368 @@ body.library-theme .pixel-scene::after {
     opacity: 0;
     transform: translateY(10px);
 }
+
+/* =================================
+   STUDY GARDEN - JOIN ROOM MODAL
+================================= */
+
+.room-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.room-modal.show {
+    display: flex;
+    animation: modalFadeIn .25s ease;
+}
+
+.room-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(32, 58, 42, .55);
+    backdrop-filter: blur(5px);
+}
+
+.room-modal-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 430px);
+    padding: 35px 28px 25px;
+    border: 3px solid #365f48;
+    border-radius: 25px;
+    background: #f7f9e9;
+    box-shadow: 8px 9px 0 #a9c9a8;
+    text-align: center;
+    animation: modalPop .3s ease;
+}
+
+.room-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    color: #54745b;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.room-modal-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #477454;
+    border-radius: 50%;
+    background: #e1eedb;
+    font-size: 38px;
+}
+
+.room-modal-subtitle {
+    color: #91a58a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.room-modal-card h2 {
+    color: #315b40;
+    font-size: 25px;
+    margin: 8px 0 12px;
+}
+
+.room-modal-description {
+    color: #71866f;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.room-modal-card label {
+    display: block;
+    text-align: left;
+    color: #3e6449;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.room-modal-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 2px solid #b6c9a8;
+    border-radius: 13px;
+    background: #fffef5;
+    color: #315b40;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-align: center;
+    outline: none;
+}
+
+.room-modal-card input:focus {
+    border-color: #477a57;
+    box-shadow: 0 0 0 4px rgba(71, 122, 87, .12);
+}
+
+#roomModalMessage {
+    min-height: 20px;
+    color: #b45c4d;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.room-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.room-modal-actions button {
+    flex: 1;
+    padding: 13px 8px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#cancelJoinRoom {
+    color: #54745b;
+    background: #e5eddd;
+    border: 1px solid #b7c9ad;
+}
+
+#confirmJoinRoom {
+    color: white;
+    background: #477a57;
+    border: 1px solid #365f48;
+    box-shadow: 3px 4px 0 #a9c9a8;
+}
+
+.room-modal-actions button:active {
+    transform: translateY(2px);
+}
+
+.room-modal-footer {
+    color: #91a58a;
+    font-size: 12px;
+    margin: 22px 0 0;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .room-modal-card {
+        padding: 30px 20px 22px;
+    }
+
+    .room-modal-card h2 {
+        font-size: 22px;
+    }
+}
+
+/* =================================
+   CREATE ROOM MODAL
+================================= */
+
+.room-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.room-modal.show {
+    display: flex;
+    animation: modalFadeIn 0.25s ease;
+}
+
+.room-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 55, 40, 0.58);
+    backdrop-filter: blur(5px);
+}
+
+.room-modal-box {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 30px 28px;
+    text-align: center;
+    background: #F7FBEF;
+    border: 3px solid #355F46;
+    border-radius: 24px;
+    box-shadow: 8px 9px 0 #A8CBB0;
+    animation: modalPop 0.3s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    color: #355F46;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-icon {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 22px;
+    background: #E3F0D9;
+    font-size: 42px;
+}
+
+.modal-subtitle {
+    color: #82977C;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.room-modal-box h2 {
+    color: #355F46;
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.modal-description {
+    color: #71816F;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.room-modal-box label {
+    display: block;
+    text-align: left;
+    color: #355F46;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.room-modal-box input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 2px solid #A8C5A5;
+    border-radius: 12px;
+    outline: none;
+    background: #FFFFFF;
+    color: #355F46;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.room-modal-box input:focus {
+    border-color: #527D5E;
+    box-shadow: 0 0 0 4px #DDEBD8;
+}
+
+.modal-message {
+    min-height: 22px;
+    color: #B45D4C;
+    font-size: 13px;
+    text-align: left;
+    margin: 10px 0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-cancel {
+    color: #45654B;
+    background: #E8EFDF;
+    border: 2px solid #A8C5A5;
+}
+
+.modal-confirm {
+    color: white;
+    background: #426D50;
+    border: 2px solid #355F46;
+}
+
+.modal-actions button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+}
+
+.modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.modal-footer {
+    margin-top: 23px;
+    color: #91A18B;
+    font-size: 12px;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .room-modal-box {
+        padding: 35px 22px 25px;
+    }
+
+    .room-modal-box h2 {
+        font-size: 22px;
+    }
+}

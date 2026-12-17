@@ -85,34 +85,74 @@ function generateRoomCode() {
 // 5. TẠO PHÒNG RIÊNG
 // =====================================
 
-const createRoomButton = document.querySelector(".secondary-btn");
+/* =====================================
+   5. TẠO PHÒNG RIÊNG - MODAL
+===================================== */
 
-createRoomButton?.addEventListener("click", async function () {
+const createRoomButton = document.querySelector(".create-room-btn");
+
+const createRoomModal = document.querySelector("#createRoomModal");
+const createRoomName = document.querySelector("#createRoomName");
+const createRoomMessage = document.querySelector("#createRoomMessage");
+
+const confirmCreateRoom = document.querySelector("#confirmCreateRoom");
+const cancelCreateRoom = document.querySelector("#cancelCreateRoom");
+const createRoomClose = document.querySelector("#createRoomClose");
+const createRoomOverlay = document.querySelector("#createRoomOverlay");
+
+// Mở cửa sổ
+function showCreateRoomModal() {
+    createRoomModal.classList.add("show");
+    createRoomModal.setAttribute("aria-hidden", "false");
+
+    createRoomName.value = "";
+    createRoomMessage.textContent = "";
+
+    setTimeout(() => createRoomName.focus(), 100);
+}
+
+// Đóng cửa sổ
+function hideCreateRoomModal() {
+    createRoomModal.classList.remove("show");
+    createRoomModal.setAttribute("aria-hidden", "true");
+}
+
+createRoomButton?.addEventListener("click", showCreateRoomModal);
+
+cancelCreateRoom?.addEventListener("click", hideCreateRoomModal);
+createRoomClose?.addEventListener("click", hideCreateRoomModal);
+createRoomOverlay?.addEventListener("click", hideCreateRoomModal);
+
+// Tạo phòng
+async function handleCreateRoom() {
 
     if (!currentUser) {
-        alert("Firebase 尚未登入，請重新整理頁面。");
+        createRoomMessage.textContent =
+            "Firebase 尚未登入，請重新整理頁面。";
         return;
     }
 
-    const roomName = prompt("請輸入自習室名稱：");
+    const cleanName = createRoomName.value.trim();
 
-    if (!roomName || !roomName.trim()) return;
-
-    const cleanName = roomName.trim();
+    if (!cleanName) {
+        createRoomMessage.textContent =
+            "請輸入自習室名稱！";
+        return;
+    }
 
     if (cleanName.length > 60) {
-        alert("房間名稱最多 60 個字！");
+        createRoomMessage.textContent =
+            "房間名稱最多 60 個字！";
         return;
     }
 
-    createRoomButton.disabled = true;
+    confirmCreateRoom.disabled = true;
+    confirmCreateRoom.textContent = "建立中...";
 
     try {
-
         let roomCode = "";
         let roomCreated = false;
 
-        // Tạo mã và kiểm tra trùng
         for (let attempt = 0; attempt < 5; attempt++) {
 
             roomCode = generateRoomCode();
@@ -120,9 +160,7 @@ createRoomButton?.addEventListener("click", async function () {
             const roomRef = doc(db, "rooms", roomCode);
             const existingRoom = await getDoc(roomRef);
 
-            if (existingRoom.exists()) {
-                continue;
-            }
+            if (existingRoom.exists()) continue;
 
             await setDoc(roomRef, {
                 creatorId: currentUser.uid,
@@ -131,91 +169,165 @@ createRoomButton?.addEventListener("click", async function () {
                 isActive: true
             });
 
-            // Thêm người tạo vào danh sách thành viên
-const memberRef = doc(
-    db,
-    "rooms",
-    roomCode,
-    "members",
-    currentUser.uid
-);
+            const memberRef = doc(
+                db,
+                "rooms",
+                roomCode,
+                "members",
+                currentUser.uid
+            );
 
-await setDoc(memberRef, {
-    uid: currentUser.uid,
-    displayName: "🌱 訪客",
-    status: "studying",
-    joinedAt: serverTimestamp()
-});
+            await setDoc(memberRef, {
+                uid: currentUser.uid,
+                displayName: "🌱 訪客",
+                status: "studying",
+                joinedAt: serverTimestamp(),
+                lastSeenAt: serverTimestamp()
+            });
 
-roomCreated = true;
-break;
+            roomCreated = true;
+            break;
         }
 
         if (!roomCreated) {
-            throw new Error("Cannot generate a unique room code.");
+            throw new Error("無法建立唯一房間代碼。");
         }
 
-        // Lưu thông tin phòng vừa tạo
         localStorage.setItem("sgRoomCode", roomCode);
 
-        alert(
-            "🌱 房間建立成功！\n\n" +
-            "房間名稱：" + cleanName +
-            "\n房間代碼：" + roomCode +
-            "\n\n請分享代碼給朋友！"
-        );
+        // Hiển thị mã phòng vừa tạo
+        createRoomMessage.style.color = "#426D50";
+        createRoomMessage.textContent =
+            `🌱 建立成功！房間代碼：${roomCode}`;
 
-        // Chưa tự chuyển trang: room.js cần được cập nhật
-        // để nhận dạng phòng riêng trước khi vào phòng.
+        confirmCreateRoom.textContent = "前往自習室";
+
+        confirmCreateRoom.onclick = () => {
+            window.location.href =
+                `room.html?id=private&code=${encodeURIComponent(roomCode)}`;
+        };
+
+        // Lưu mã để chia sẻ với bạn bè
+        console.log("Study Garden 房間代碼：", roomCode);
 
     } catch (error) {
-
         console.error("Create room error:", error);
 
-        alert("建立房間失敗：" + error.message);
+        createRoomMessage.style.color = "#B45D4C";
+        createRoomMessage.textContent =
+            "建立失敗，請稍後再試。";
 
-    } finally {
+        confirmCreateRoom.disabled = false;
+        confirmCreateRoom.textContent = "✨ 建立房間";
+    }
+}
 
-        createRoomButton.disabled = false;
+confirmCreateRoom?.addEventListener("click", handleCreateRoom);
+
+// Enter để tạo phòng
+createRoomName?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        handleCreateRoom();
+    }
+
+    if (event.key === "Escape") {
+        hideCreateRoomModal();
     }
 });
 
+
 // =====================================
 // 6. THAM GIA PHÒNG BẰNG MÃ
 // =====================================
 
+
 // =====================================
-// 6. THAM GIA PHÒNG BẰNG MÃ
+// 6. THAM GIA PHÒNG BẰNG MÃ - MODAL
 // =====================================
 
 const joinRoomButton = document.querySelector("#joinRoomBtn");
 
-joinRoomButton?.addEventListener("click", async function () {
+const joinRoomModal = document.querySelector("#joinRoomModal");
+const roomCodeInput = document.querySelector("#roomCodeInput");
+const roomModalMessage = document.querySelector("#roomModalMessage");
+
+const confirmJoinRoom = document.querySelector("#confirmJoinRoom");
+const cancelJoinRoom = document.querySelector("#cancelJoinRoom");
+const closeRoomModal = document.querySelector("#roomModalClose");
+const roomModalOverlay = document.querySelector("#closeRoomModal");
+
+// Mở cửa sổ nhập mã
+function showJoinRoomModal() {
+    if (!joinRoomModal) return;
+
+    joinRoomModal.classList.add("show");
+    joinRoomModal.setAttribute("aria-hidden", "false");
+
+    roomModalMessage.textContent = "";
+    roomCodeInput.value = "";
+
+    setTimeout(() => roomCodeInput.focus(), 100);
+}
+
+// Đóng cửa sổ
+function hideJoinRoomModal() {
+    if (!joinRoomModal) return;
+
+    joinRoomModal.classList.remove("show");
+    joinRoomModal.setAttribute("aria-hidden", "true");
+}
+
+// Nút mở cửa sổ
+joinRoomButton?.addEventListener("click", showJoinRoomModal);
+
+// Các nút đóng
+cancelJoinRoom?.addEventListener("click", hideJoinRoomModal);
+closeRoomModal?.addEventListener("click", hideJoinRoomModal);
+roomModalOverlay?.addEventListener("click", hideJoinRoomModal);
+
+// Tự động viết hoa mã
+roomCodeInput?.addEventListener("input", () => {
+    roomCodeInput.value = roomCodeInput.value
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 6);
+});
+
+// Tham gia phòng
+async function handleJoinRoom() {
 
     if (!currentUser) {
-        alert("Firebase 尚未登入，請重新整理頁面。");
+        roomModalMessage.textContent =
+            "Firebase 登入失敗，請重新整理頁面。";
         return;
     }
 
-    const roomCode = prompt("請輸入朋友分享的房間代碼：");
+    const code = roomCodeInput.value.trim().toUpperCase();
 
-    if (!roomCode || !roomCode.trim()) return;
+    if (!/^[A-Z0-9]{6}$/.test(code)) {
+        roomModalMessage.textContent =
+            "請輸入正確的 6 位數房間代碼。";
+        return;
+    }
 
-    const code = roomCode.trim().toUpperCase();
+    confirmJoinRoom.disabled = true;
+    confirmJoinRoom.textContent = "加入中...";
 
-    joinRoomButton.disabled = true;
+    roomModalMessage.textContent = "";
 
     try {
         const roomRef = doc(db, "rooms", code);
         const roomSnapshot = await getDoc(roomRef);
 
         if (!roomSnapshot.exists()) {
-            alert("找不到此房間，請確認房間代碼！");
+            roomModalMessage.textContent =
+                "找不到此房間，請確認房間代碼！";
             return;
         }
 
         if (roomSnapshot.data().isActive === false) {
-            alert("此房間目前已關閉。");
+            roomModalMessage.textContent =
+                "此房間目前已關閉。";
             return;
         }
 
@@ -245,17 +357,39 @@ joinRoomButton?.addEventListener("click", async function () {
             });
         }
 
+        localStorage.setItem("sgRoomCode", code);
+
+        roomModalMessage.textContent =
+            "🌿 加入成功！正在前往自習室...";
+
         window.location.href =
             `room.html?id=private&code=${encodeURIComponent(code)}`;
 
     } catch (error) {
         console.error("Join room error:", error);
-        alert("加入房間失敗：" + error.message);
+
+        roomModalMessage.textContent =
+            "加入房間失敗，請稍後再試。";
 
     } finally {
-        joinRoomButton.disabled = false;
+        confirmJoinRoom.disabled = false;
+        confirmJoinRoom.textContent = "🌱 加入房間";
+    }
+}
+
+confirmJoinRoom?.addEventListener("click", handleJoinRoom);
+
+// Nhấn Enter để tham gia
+roomCodeInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        handleJoinRoom();
+    }
+
+    if (event.key === "Escape") {
+        hideJoinRoomModal();
     }
 });
+
 
 // =====================================
 // 7. ẨN NÚT ĐĂNG NHẬP / ĐĂNG KÝ

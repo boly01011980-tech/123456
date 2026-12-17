@@ -134,23 +134,39 @@ body {
 
 .room-layout {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 0.72fr);
-    gap: 18px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
+    gap: 20px;
     align-items: start;
 }
 
-.study-scene,
-.pomodoro-card,
-.music-card,
-.voice-card,
-.members-card,
-.chat-card {
-    background: var(--panel);
-    border: 4px solid var(--border);
-    box-shadow: 5px 5px 0 var(--shadow);
-    padding: 18px;
+/* Đặt vị trí riêng cho từng thành phần */
+.study-scene {
+    grid-column: 1;
+    grid-row: 1;
     min-width: 0;
 }
+
+.pomodoro-card {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    margin-top: 0;
+    transform: none;
+}
+
+.chat-card {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    margin-top: 0;
+    transform: none;
+}
+
+.room-top-side {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+}
+
 
 .study-scene {
     grid-column: 1;
@@ -183,9 +199,18 @@ body {
 .room-sidebar {
     grid-column: 2;
     grid-row: 1 / span 2;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.room-sidebar .pomodoro-card {
+    grid-column: 1 / -1;
+}
+
+.room-sidebar > section {
+    min-width: 0;
 }
 
 .room-sidebar h2,
@@ -193,6 +218,16 @@ body {
 .chat-card h2 {
     font-size: 19px;
     margin-bottom: 12px;
+}
+.room-sidebar .pomodoro-card,
+.room-sidebar .members-card,
+.room-sidebar .chat-card {
+    grid-column: 1 / -1;
+}
+
+.room-sidebar .music-card,
+.room-sidebar .voice-card {
+    grid-column: span 1;
 }
 
 /* POMODORO */
@@ -376,9 +411,13 @@ footer {
     }
 
     .room-sidebar {
-        display: grid;
-        grid-template-columns: 1fr;
-    }
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.room-sidebar .pomodoro-card {
+    grid-column: 1 / -1;
+}
 
     .scene-image {
         height: 260px;
@@ -1846,4 +1885,708 @@ body.library-theme .music-cover {
         width: 110px;
         height: 110px;
     }
+}
+
+/* =================================
+   STUDY GARDEN - MEMBER & VOICE UI
+================================= */
+
+.members-card,
+.voice-card {
+    background: #f8fff0;
+    border: 2px solid #416b50;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 5px 6px 0 #b6d5b8;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.card-heading h2 {
+    margin: 5px 0;
+    color: #315b43;
+}
+
+.section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8ca58b;
+}
+
+.member-count,
+.voice-live-dot {
+    background: #e3f2df;
+    color: #315b43;
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.voice-live-dot {
+    color: #43845a;
+}
+
+.members-subtitle {
+    color: #78917c;
+    margin-bottom: 18px;
+}
+
+.member-list {
+    display: grid;
+    gap: 12px;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    background: #edf7e9;
+    border: 1px solid #d1e4ce;
+    border-radius: 13px;
+    transition: 0.2s ease;
+}
+
+.member-item:hover {
+    transform: translateY(-2px);
+    background: #e4f2df;
+}
+
+.member-avatar {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #d4e9cf;
+    border-radius: 50%;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.member-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.member-name {
+    color: #315b43;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.member-status {
+    font-size: 12px;
+    color: #829b82;
+    margin-top: 4px;
+}
+
+.member-online {
+    width: 9px;
+    height: 9px;
+    background: #6dbb78;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.empty-state {
+    text-align: center;
+    color: #8da38d;
+    padding: 18px 8px;
+    background: #f0f7eb;
+    border-radius: 12px;
+}
+
+.voice-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.voice-btn {
+    flex: 1;
+    min-width: 130px;
+    padding: 12px;
+    border: 1px solid #416b50;
+    border-radius: 12px;
+    background: #e7f3df;
+    color: #315b43;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.voice-btn:hover {
+    background: #d5e9ce;
+    transform: translateY(-2px);
+}
+
+.voice-status {
+    padding: 12px;
+    border-radius: 10px;
+    background: #edf7e9;
+    color: #65836a;
+    font-size: 13px;
+}
+
+.voice-member-area {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px dashed #b6d1b3;
+}
+
+.voice-member-area h3 {
+    color: #416b50;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .members-card,
+    .voice-card {
+        padding: 17px;
+    }
+
+    .voice-buttons {
+        flex-direction: column;
+    }
+
+    .voice-btn {
+        width: 100%;
+    }
+}
+@media (max-width: 600px) {
+    .room-sidebar {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== COMPACT POMODORO CARD ===== */
+
+/* Đưa thẻ Pomodoro lên một chút */
+.pomodoro-card {
+    margin-top: 0;
+    padding: 12px;
+    transform: none;
+}
+.pomodoro-card .timer {
+    font-size: 44px;
+    letter-spacing: 3px;
+    line-height: 1;
+    margin: 4px 0;
+}
+
+/* Thu nhỏ đồng hồ */
+.pomodoro-card .timer {
+    font-size: 48px;
+    letter-spacing: 3px;
+    line-height: 1.05;
+    margin: 6px 0;
+}
+
+/* Thu gọn dòng hướng dẫn */
+.pomodoro-card .timer-tip {
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+/* Thu gọn phần tự cài đặt */
+.pomodoro-card .custom-timer {
+    margin-top: 8px;
+    padding-top: 8px;
+    gap: 5px 8px;
+}
+
+.pomodoro-card .custom-timer h3 {
+    margin-bottom: 2px;
+    font-size: 14px;
+}
+
+.pomodoro-card .custom-timer input {
+    padding: 5px 7px;
+    height: 34px;
+}
+
+.pomodoro-card .custom-timer button {
+    padding: 7px 10px;
+}
+
+/* Thu nhỏ khoảng cách giữa các nút */
+.pomodoro-card .timer-buttons {
+    margin-top: 8px;
+    gap: 7px;
+}
+
+.pomodoro-card .timer-buttons button {
+    padding: 7px 12px;
+    font-size: 13px;
+}
+@media (max-width: 850px) {
+    .pomodoro-card {
+        margin-top: 0;
+        transform: none;
+    }
+}
+
+
+/* ===== STUDY GARDEN - FINAL TWO COLUMN LAYOUT ===== */
+
+.room-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+    grid-template-areas:
+        "scene side"
+        "timer side"
+        "chat side";
+    gap: 18px;
+    align-items: start;
+}
+
+.study-scene {
+    grid-area: scene;
+    min-width: 0;
+}
+
+.pomodoro-card {
+    grid-area: timer;
+    margin: 0;
+    padding: 12px;
+    transform: none;
+    min-width: 0;
+}
+
+.chat-card {
+    grid-area: chat;
+    margin: 0;
+    transform: none;
+    min-width: 0;
+}
+
+.room-top-side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.room-top-side > section {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    .room-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "scene"
+            "timer"
+            "chat"
+            "side";
+    }
+}
+
+/* ===== STUDY GARDEN - UI POLISH ===== */
+
+/* Pomodoro card */
+.pomodoro-card {
+    background: var(--panel);
+    color: var(--text);
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 var(--shadow);
+    padding: 22px;
+    margin: 0 !important;
+    min-width: 0;
+}
+
+.pomodoro-card h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.pomodoro-card .timer {
+    font-size: clamp(42px, 4vw, 56px);
+    margin: 8px 0;
+    line-height: 1.1;
+}
+
+.pomodoro-card .custom-timer {
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 10px 14px;
+    margin-top: 16px;
+    padding-top: 14px;
+}
+
+.pomodoro-card .custom-timer h3 {
+    grid-column: 1 / -1;
+}
+
+.pomodoro-card .custom-timer label {
+    align-self: center;
+}
+
+.pomodoro-card .custom-timer input {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+}
+
+.pomodoro-card .custom-timer button {
+    grid-column: 1 / -1;
+    width: fit-content;
+    min-width: 130px;
+}
+
+.pomodoro-card .timer-buttons {
+    margin-top: 14px;
+}
+
+/* Chat card */
+.chat-card {
+    background: var(--panel);
+    color: var(--text);
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 var(--shadow);
+    padding: 22px;
+    margin: 0 !important;
+}
+
+/* Keep scene size consistent */
+.study-scene .scene-image {
+    height: 420px;
+}
+
+/* Right column spacing */
+.room-top-side {
+    gap: 18px;
+}
+
+.room-top-side > section {
+    margin: 0 !important;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    .pomodoro-card,
+    .chat-card {
+        padding: 16px;
+    }
+
+    .study-scene .scene-image {
+        height: 300px;
+    }
+
+    .pomodoro-card .custom-timer {
+        grid-template-columns: 1fr;
+    }
+
+    .pomodoro-card .custom-timer h3,
+    .pomodoro-card .custom-timer button {
+        grid-column: 1;
+    }
+}
+
+/* ===== MUSIC PLAYER TITLE INSIDE CARD ===== */
+
+.music-card {
+    background: var(--panel);
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 5px 5px 0 var(--shadow);
+    overflow: hidden;
+}
+
+.music-card h2 {
+    margin: 0 0 16px;
+    padding: 0;
+    color: var(--text);
+    font-size: 21px;
+}
+
+.music-card .song-player {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 8px 0 0;
+    border-radius: 0;
+}
+
+
+/* ===== MEMBER & VOICE THEME MATCHING ===== */
+
+.members-card,
+.voice-card {
+    background: var(--panel) !important;
+    color: var(--text) !important;
+    border: 2px solid var(--border) !important;
+    box-shadow: 5px 6px 0 var(--shadow) !important;
+}
+
+/* Titles */
+.members-card h2,
+.voice-card h2,
+.members-card h3,
+.voice-card h3 {
+    color: var(--text) !important;
+}
+
+/* Member item */
+.member-item {
+    background: var(--scene) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+}
+
+.member-avatar {
+    background: var(--bg) !important;
+}
+
+.member-name,
+.member-status {
+    color: var(--text) !important;
+}
+
+/* Voice buttons */
+.voice-card .voice-btn {
+    background: var(--scene) !important;
+    color: var(--text) !important;
+    border: 2px solid var(--border) !important;
+    box-shadow: 3px 3px 0 var(--shadow) !important;
+}
+
+.voice-card .voice-btn:hover {
+    background: var(--accent) !important;
+    color: var(--text) !important;
+}
+
+/* Voice status */
+.voice-status,
+.empty-state {
+    background: var(--scene) !important;
+    color: var(--text) !important;
+}
+
+/* Voice member area */
+.voice-member-area {
+    border-top-color: var(--border) !important;
+}
+
+.voice-member-area h3 {
+    color: var(--text) !important;
+}
+
+/* ===== LIBRARY THEME - SOFTER MEMBER & VOICE ===== */
+
+body.library-theme .member-item {
+    background: #f8e9cb !important;
+    border: 1px solid #dfc397 !important;
+    color: #49321f !important;
+}
+
+body.library-theme .member-avatar {
+    background: #ead2a7 !important;
+}
+
+body.library-theme .member-name,
+body.library-theme .member-status {
+    color: #65482e !important;
+}
+
+body.library-theme .voice-card .voice-btn {
+    background: #f8e9cb !important;
+    color: #49321f !important;
+    border: 2px solid #9b7045 !important;
+    box-shadow: 3px 3px 0 #dfc397 !important;
+}
+
+body.library-theme .voice-card .voice-btn:hover {
+    background: #f1d6a8 !important;
+}
+
+body.library-theme .voice-status,
+body.library-theme .empty-state {
+    background: #f8e9cb !important;
+    color: #65482e !important;
+}
+
+body.library-theme .member-online {
+    background: #75a978;
+}
+
+/* ===== LIBRARY SCENE BORDER SOFT COLOR ===== */
+
+body.library-theme .study-scene,
+body.library-theme .scene-image {
+    border-color: #c99a62 !important;
+}
+
+body.library-theme .scene-image {
+    box-shadow: 5px 5px 0 #dfbd8c !important;
+}
+
+
+    .pomodoro-card .custom-timer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+/* ===== FOUR POMODORO BUTTONS IN ONE ROW ===== */
+
+.pomodoro-card .timer-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.pomodoro-card .timer-buttons button {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    padding: 10px 5px;
+    font-size: 15px;
+    white-space: nowrap;
+    margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .pomodoro-card .timer-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== POMODORO TEXT SIZE ===== */
+
+/* Tiêu đề đồng hồ */
+.pomodoro-card h2 {
+    font-size: 25px;
+}
+
+/* Chữ FOCUS 45/15 */
+.pomodoro-card #timerMode {
+    font-size: 17px;
+}
+
+/* Số đếm ngược */
+.pomodoro-card #timer {
+    font-size: 58px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+/* Mô tả dưới đồng hồ */
+.pomodoro-card .timer-tip {
+    font-size: 16px;
+}
+
+/* Tiêu đề tự chỉnh thời gian */
+.pomodoro-card .custom-timer h3 {
+    font-size: 18px;
+}
+
+/* Nhãn và số nhập phút */
+.pomodoro-card .custom-timer label {
+    font-size: 16px;
+}
+
+.pomodoro-card .custom-timer input {
+    font-size: 17px;
+    min-height: 42px;
+}
+
+/* Bốn nút */
+.pomodoro-card .timer-buttons button {
+    font-size: 17px;
+    min-height: 54px;
+    font-weight: 700;
+}
+
+/* ===== BEAUTIFUL POMODORO INPUT BOXES ===== */
+
+.pomodoro-card .custom-timer input {
+    width: 100%;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 8px 14px;
+    font-size: 18px;
+    font-family: inherit;
+
+    background: #fff8e9 !important;
+    color: #65452b !important;
+
+    border: 2px solid #c49a68 !important;
+    border-radius: 10px !important;
+
+    box-shadow: 0 2px 4px rgba(90, 55, 25, 0.08);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* Khi nhấn vào ô nhập */
+.pomodoro-card .custom-timer input:focus {
+    border-color: #986b42 !important;
+    background: #fffdf5 !important;
+    box-shadow: 0 0 0 3px rgba(196, 154, 104, 0.2);
+}
+
+/* Khoảng cách giữa hai ô */
+.pomodoro-card .custom-timer {
+    row-gap: 12px;
+}
+
+/* ===== POMODORO COLORS FOR EACH ROOM ===== */
+
+/* Garden - xanh lá */
+body.garden-theme .pomodoro-card {
+    background: #f7ffef !important;
+    color: #294b38 !important;
+    border: 3px solid #315d43 !important;
+    box-shadow: 5px 5px 0 #9ac9a5 !important;
+}
+
+body.garden-theme .pomodoro-card #timer {
+    color: #315d43 !important;
+}
+
+/* Night - tím đêm */
+body.night-theme .pomodoro-card {
+    background: #282253 !important;
+    color: #e4dcff !important;
+    border: 3px solid #65e1dc !important;
+    box-shadow: 5px 5px 0 #a92e83 !important;
+}
+
+body.night-theme .pomodoro-card #timer {
+    color: #65e1dc !important;
+}
+
+/* Library - kem vàng */
+body.library-theme .pomodoro-card {
+    background: #f4dfb8 !important;
+    color: #49321f !important;
+    border: 3px solid #58391f !important;
+    box-shadow: 5px 5px 0 #a66b32 !important;
+}
+
+body.library-theme .pomodoro-card #timer {
+    color: #58391f !important;
+}
+
+/* Đồng bộ tiêu đề và chữ */
+.pomodoro-card h2,
+.pomodoro-card h3,
+.pomodoro-card p,
+.pomodoro-card label {
+    color: inherit;
 }

@@ -236,6 +236,98 @@ if (isPrivateRoom) {
    15. WEBRTC GROUP VOICE CHAT
 ===================================== */
 
+/* =====================================
+   REALTIME ROOM MEMBERS
+===================================== */
+
+const memberListElement = document.querySelector("#memberList");
+const memberCountElement = document.querySelector("#memberCount");
+
+const realtimeMembersRef = collection(
+    db,
+    "rooms",
+    roomKey,
+    "members"
+);
+
+// Theo dõi thành viên theo thời gian thực
+const unsubscribeRoomMembers = onSnapshot(
+    realtimeMembersRef,
+    (snapshot) => {
+
+        if (!memberListElement) return;
+
+        memberListElement.innerHTML = "";
+
+        const members = snapshot.docs;
+
+        // Cập nhật số lượng thành viên
+        if (memberCountElement) {
+            memberCountElement.textContent =
+                `${members.length} / 5`;
+        }
+
+        if (members.length === 0) {
+            memberListElement.innerHTML =
+                '<p class="empty-state">目前還沒有成員 🌱</p>';
+            return;
+        }
+
+        members.forEach((memberDoc) => {
+
+            const member = memberDoc.data();
+
+            const item = document.createElement("div");
+            item.className = "member-item";
+
+            const avatar = document.createElement("div");
+            avatar.className = "member-avatar";
+            avatar.textContent =
+                memberDoc.id === currentUser.uid ? "🌷" : "🌱";
+
+            const info = document.createElement("div");
+            info.className = "member-info";
+
+            const name = document.createElement("div");
+            name.className = "member-name";
+            name.textContent =
+                member.displayName || "學習者";
+
+            const status = document.createElement("div");
+            status.className = "member-status";
+            status.textContent =
+                memberDoc.id === currentUser.uid
+                    ? "🌿 你目前在這裡"
+                    : "📖 一起學習中";
+
+            const onlineDot = document.createElement("span");
+            onlineDot.className = "member-online";
+
+            info.appendChild(name);
+            info.appendChild(status);
+
+            item.appendChild(avatar);
+            item.appendChild(info);
+            item.appendChild(onlineDot);
+
+            memberListElement.appendChild(item);
+        });
+
+        console.log(
+            "🌱 房間成員更新：",
+            members.length
+        );
+    },
+    (error) => {
+        console.error("Room Members Error:", error);
+
+        if (memberListElement) {
+            memberListElement.textContent =
+                "無法載入房間成員，請檢查連線。";
+        }
+    }
+);
+
 // Voice Chat UI
 const micBtn = document.querySelector("#micBtn");
 const listenBtn = document.querySelector("#listenBtn");

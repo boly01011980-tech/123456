@@ -48,7 +48,7 @@
 
     <div class="scene-image">
         
-<div class="scene-image">
+
 
     <!-- PHONG 1: VUON XUAN -->
     <div class="room-scene garden-scene">
@@ -176,57 +176,64 @@
     </div>
 </section>
 
-        <!-- 右側功能區 -->
-        <aside class="room-sidebar">
+    
+<!-- 右側：成員與語音 -->
+<div class="room-top-side">
 
-            <!-- 番茄鐘 -->
-            <section class="pomodoro-card">
-                <h2>⏰ 專注計時器</h2>
+    <!-- 房間成員 -->
+    <section class="members-card">
+        <div class="card-heading">
+            <div>
+                <span class="section-eyebrow">OUR STUDY COMMUNITY</span>
+                <h2>👥 房間成員</h2>
+            </div>
 
-                <p id="timerMode">POMODORO 25/5</p>
+            <span class="member-count" id="memberCount">0 / 5</span>
+        </div>
 
-                <div id="timer" class="timer">25:00</div>
+        <p class="members-subtitle">
+            今天也一起努力吧！🌿
+        </p>
 
-                <p class="timer-tip">
-                    專心學習，完成今天的目標。
-                </p>
+        <div class="member-list" id="memberList">
+            <p class="empty-state">正在載入成員...</p>
+        </div>
+    </section>
 
-                <div class="custom-timer">
-                    <h3>⏰ 自訂專注時間</h3>
+    <!-- 語音功能 -->
+    <section class="voice-card">
+        <div class="card-heading">
+            <div>
+                <span class="section-eyebrow">STUDY TOGETHER</span>
+                <h2>🎙 語音設定</h2>
+            </div>
+            <span class="voice-live-dot">● LIVE</span>
+        </div>
 
-                    <label for="focusMinutes">學習時間（分鐘）</label>
-                    <input
-                        type="number"
-                        id="focusMinutes"
-                        min="1"
-                        max="120"
-                        value="25"
-                    >
+        <div class="voice-buttons">
+            <button type="button" id="micBtn" class="voice-btn">
+                🎤 開啟麥克風
+            </button>
 
-                    <label for="breakMinutes">休息時間（分鐘）</label>
-                    <input
-                        type="number"
-                        id="breakMinutes"
-                        min="1"
-                        max="30"
-                        value="5"
-                    >
+            <button type="button" id="listenBtn" class="voice-btn">
+                🔊 聆聽：開啟
+            </button>
+        </div>
 
-                    <button id="applyTime" type="button">套用時間</button>
-                </div>
+        <p id="voiceStatus" class="voice-status">
+            🌱 等待語音連線...
+        </p>
 
-                <div class="timer-buttons">
-                    <button id="startTimer" type="button">開始</button>
-                    <button id="pauseTimer" type="button">暫停</button>
-                    <button id="resetTimer" type="button">重設</button>
-                </div>
-            </section>
+        <div id="remoteAudios"></div>
 
-            <!-- 房間音效 -->
-          
-<!-- MP3 Music Player -->
-
-<!-- STUDY GARDEN MUSIC PLAYER -->
+        <div class="voice-member-area">
+            <h3>🎧 語音中的成員</h3>
+            <div id="voiceMembers">
+                <p class="empty-state">目前還沒有語音成員</p>
+            </div>
+        </div>
+    </section>
+    <!-- 下方：音樂播放器 -->
 <section class="music-card">
     <h2>♫ Study Garden 音樂播放器</h2>
 
@@ -269,66 +276,74 @@
     </div>
 </section>
 
-            <!-- 語音功能 -->
-            
 
-    <section class="voice-card">
+</div>
 
-    <h2>🎙 語音設定</h2>
+<!-- 下方：番茄鐘 -->
+<section class="pomodoro-card">
+    <h2>⏰ 專注計時器</h2>
 
-    <button type="button" id="micBtn">
-        🎤 開啟麥克風
-    </button>
+    <p id="timerMode">POMODORO 25/5</p>
 
-    <button type="button" id="listenBtn">
-        🔊 聆聽：開啟
-    </button>
+    <div id="timer" class="timer">25:00</div>
 
-    <p id="voiceStatus">
-        等待其他成員加入...
+    <p class="timer-tip">
+        專心學習，完成今天的目標。
     </p>
 
-    <div id="remoteAudios"></div>
+    
+<div class="custom-timer">
+    <h3>⏰ 自訂專注時間</h3>
 
-    <div id="voiceMembers">
-        🌱 語音房間成員
-    </div>
+    <label for="focusMinutes">學習時間（分鐘）</label>
+    <input
+        type="number"
+        id="focusMinutes"
+        min="1"
+        max="120"
+        value="25"
+    >
 
+    <label for="breakMinutes">休息時間（分鐘）</label>
+    <input
+        type="number"
+        id="breakMinutes"
+        min="1"
+        max="30"
+        value="5"
+    >
+</div>
+
+<div class="timer-buttons">
+    <button id="applyTime" type="button">套用時間</button>
+    <button id="startTimer" type="button">開始</button>
+    <button id="pauseTimer" type="button">暫停</button>
+    <button id="resetTimer" type="button">重設</button>
+</div>
 
 </section>
 
-        </aside>
 
-        <!-- 房間成員 -->
-        <section class="members-card">
-            <h2>👥 房間成員</h2>
-            <p>目前在線成員</p>
+<!-- 下方：即時聊天室 -->
+<section class="chat-card">
+    <h2>💬 即時聊天室</h2>
 
-            <div class="member-list">
-                🌱 你
-            </div>
-        </section>
+    <div id="chatMessages" class="chat-messages">
+        <div class="system-message">
+            歡迎來到 Study Garden！
+        </div>
+    </div>
 
-        <!-- 即時聊天室 -->
-        <section class="chat-card">
-            <h2>💬 即時聊天室</h2>
-
-            <div id="chatMessages" class="chat-messages">
-                <div class="system-message">
-                    歡迎來到 Study Garden！
-                </div>
-            </div>
-
-            <form id="chatForm">
-                <input
-                    type="text"
-                    id="chatInput"
-                    placeholder="輸入訊息..."
-                    autocomplete="off"
-                >
-                <button type="submit">傳送</button>
-            </form>
-        </section>
+    <form id="chatForm">
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="輸入訊息..."
+            autocomplete="off"
+        >
+        <button type="submit">傳送</button>
+    </form>
+</section>
 
     </main>
 

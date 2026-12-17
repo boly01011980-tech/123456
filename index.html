@@ -181,6 +181,53 @@
     </main>
 
 
+<!-- 加入好友房間視窗 -->
+<div class="room-modal" id="joinRoomModal" aria-hidden="true">
+    <div class="room-modal-overlay" id="closeRoomModal"></div>
+
+    <div class="room-modal-card" role="dialog"
+         aria-modal="true" aria-labelledby="joinRoomTitle">
+
+        <button type="button" class="room-modal-close"
+                id="roomModalClose" aria-label="關閉">×</button>
+
+        <div class="room-modal-icon">🌿</div>
+
+        <p class="room-modal-subtitle">STUDY GARDEN · STUDY TOGETHER</p>
+
+        <h2 id="joinRoomTitle">加入好友的自習室</h2>
+
+        <p class="room-modal-description">
+            輸入好友分享的房間代碼，<br>
+            一起開啟今天的學習時光吧！
+        </p>
+
+        <label for="roomCodeInput">🔑 房間邀請代碼</label>
+
+        <input
+    type="text"
+    id="roomCodeInput"
+    maxlength="6"
+    placeholder="請輸入 6 位數代碼"
+    autocomplete="off"
+    autocapitalize="characters"
+>
+
+        <p id="roomModalMessage" aria-live="polite"></p>
+
+        <div class="room-modal-actions">
+            <button type="button" id="cancelJoinRoom">取消</button>
+            <button type="button" id="confirmJoinRoom">
+                🌱 加入房間
+            </button>
+        </div>
+
+        <p class="room-modal-footer">
+            慢慢來，一起讓學習的花園成長。🌷
+        </p>
+    </div>
+</div>
+
     <!-- 頁尾 -->
     <footer>
         <p>© 2026 Study Garden</p>
@@ -192,6 +239,59 @@
 
 
     <!-- JavaScript -->
+
+<!-- 建立房間視窗 -->
+<div class="room-modal" id="createRoomModal" aria-hidden="true">
+
+    <div class="room-modal-overlay" id="createRoomOverlay"></div>
+
+    <div class="room-modal-box">
+
+        <button type="button" class="modal-close"
+            id="createRoomClose">×</button>
+
+        <div class="modal-icon">🌱</div>
+
+        <p class="modal-subtitle">STUDY GARDEN · CREATE ROOM</p>
+
+        <h2>建立專屬自習室</h2>
+
+        <p class="modal-description">
+            打造一個屬於你和朋友的學習小天地。
+        </p>
+
+        <label for="createRoomName">🌿 自習室名稱</label>
+
+        <input
+            type="text"
+            id="createRoomName"
+            maxlength="60"
+            placeholder="例如：一起努力讀書吧！"
+        >
+
+        <p class="modal-message" id="createRoomMessage"></p>
+
+        <div class="modal-actions">
+
+            <button type="button" id="cancelCreateRoom"
+                class="modal-cancel">
+                取消
+            </button>
+
+            <button type="button" id="confirmCreateRoom"
+                class="modal-confirm">
+                ✨ 建立房間
+            </button>
+
+        </div>
+
+        <p class="modal-footer">
+            🌷 每個房間都有一個專屬代碼
+        </p>
+
+    </div>
+</div>
+
     <script type="module" src="app.js"></script>
 
 </body>
