@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Garden｜線上自習室</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 導覽列 -->
+    <header class="navbar">
+        <div class="logo">🌱 Study Garden</div>
+
+        <nav>
+            <a href="#home">首頁</a>
+            <a href="#rooms">自習室</a>
+            <a href="#garden">我的花園</a>
+        </nav>
+
+        
+    </header>
+
+    <main>
+
+        <!-- 首頁介紹 -->
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="subtitle">
+                    🌿 一起打造專屬的學習空間
+                </p>
+
+                <h1>
+                    一起學習，<br>
+                    一起成長。
+                </h1>
+
+                <p class="description">
+                    歡迎來到 Study Garden！<br>
+                    在這裡，你可以加入線上自習室，<br>
+                    和朋友一起專心學習、互相陪伴，<br>
+                    讓每一次努力都成為花園成長的養分。
+                </p>
+
+       <div class="hero-buttons">
+
+    <button type="button" class="primary-btn">
+        🌿 探索自習室
+        <span>尋找適合你的學習空間</span>
+    </button>
+
+    <button type="button" class="secondary-btn create-room-btn">
+        ✨ 建立房間
+        <span>打造專屬自習空間</span>
+    </button>
+
+    <button type="button" id="joinRoomBtn"
+        class="secondary-btn join-room-btn">
+        🔑 輸入房間代碼
+        <span>與朋友一起學習</span>
+    </button>
+       </div>
+</div>
+
+            
+
+            <div class="hero-image">
+                🌳
+
+                <div class="floating-text">
+                    一起努力，一起成長！
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- 自習室 -->
+        <section id="rooms" class="rooms-section">
+
+            <h2>📚 線上自習室</h2>
+
+            <p>
+                找到適合自己的空間，與大家一起專心學習。
+            </p>
+
+            <div class="room-container">
+
+                <div class="room-card">
+                    <h3>📚 靜謐圖書館</h3>
+                    <p>安靜舒適的學習空間，專注完成你的目標。</p>
+                    <span>👥 0 位成員</span>
+                    <button>加入房間</button>
+                </div>
+
+                <div class="room-card">
+                    <h3>🌸 花園自習室</h3>
+                    <p>在溫馨的花園裡，和朋友一起讀書。</p>
+                    <span>👥 0 位成員</span>
+                    <button>加入房間</button>
+                </div>
+
+                <div class="room-card">
+                    <h3>🌙 深夜自習室</h3>
+                    <p>適合夜晚學習，陪伴彼此完成每一天。</p>
+                    <span>👥 0 位成員</span>
+                    <button>加入房間</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+       <!-- 我的花園：學習鼓勵語輪播 -->
+<section id="garden" class="garden-section">
+
+    <h2>🌻 我的花園</h2>
+
+    <p>
+        每一次專心學習，都能讓你的花園慢慢成長。
+    </p>
+
+    <div class="motivation-screen" id="motivationScreen">
+
+        <div class="motivation-header">
+            <span>🌱 STUDY GARDEN · DAILY ENCOURAGEMENT</span>
+            <span id="motivationCounter">01 / 40</span>
+        </div>
+
+        <div class="motivation-content" id="motivationContent">
+
+            <div class="motivation-decoration">✦</div>
+
+            <p id="motivationChinese" class="motivation-chinese">
+                努力以赴，本身就是一種成就。
+            </p>
+
+            <div class="motivation-divider">
+                🌿 ✧ 🌿
+            </div>
+
+           
+
+        </div>
+
+        <div class="motivation-controls">
+
+            <button type="button" id="motivationPrev">
+                ← 上一句
+            </button>
+
+            <button type="button" id="motivationToggle">
+                Ⅱ 暫停輪播
+            </button>
+
+            <button type="button" id="motivationNext">
+                下一句 →
+            </button>
+
+        </div>
+
+        <div class="motivation-progress">
+            <div id="motivationProgressBar"></div>
+        </div>
+
+        <p class="motivation-footer">
+            慢慢來，別忘了為自己加油。🌷
+        </p>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>© 2026 Study Garden</p>
+
+        <p class="slogan">
+            一起專心學習，讓夢想慢慢成長。 🌱
+        </p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

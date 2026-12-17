@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Garden | 線上自習室</title>
+    <link rel="stylesheet" href="room.css">
+</head>
+
+<body>
+
+    <!-- 頂部導覽列 -->
+    <header class="room-navbar">
+        <a href="index.html" class="logo">🌱 STUDY GARDEN</a>
+
+        <nav class="room-switch">
+            <a href="room.html?id=garden">1  🌸 花園自習室</a>
+            <a href="room.html?id=night">2  🌙 深夜自習室</a>
+            <a href="room.html?id=library">3 📚 秋日圖書館</a>
+        </nav>
+
+        <a href="index.html" class="back-btn">← 返回首頁</a>
+    </header>
+
+    <!-- 房間介紹 -->
+    <section class="room-header">
+        <div>
+            <h1 id="roomTitle">🌸 花園自習室</h1>
+            <p id="roomDescription">
+                在溫馨的花園裡，和朋友一起專心學習。
+            </p>
+        </div>
+
+        <div class="study-mode">
+            <button type="button" id="soloBtn">學習一個人</button>
+            <button type="button" id="groupBtn">一起學習</button>
+        </div>
+    </section>
+
+    <main class="room-layout">
+
+        <!-- 學習場景 -->
+        
+<!-- 學習場景 -->
+<section class="study-scene">
+    <h2 class="scene-title">🌿 我的學習空間</h2>
+
+    <div class="scene-image">
+        
+<div class="scene-image">
+
+    <!-- PHONG 1: VUON XUAN -->
+    <div class="room-scene garden-scene">
+        <div class="garden-sky">
+            <div class="garden-sun"></div>
+            <div class="garden-cloud cloud-a"></div>
+            <div class="garden-cloud cloud-b"></div>
+        </div>
+
+        <div class="garden-hill hill-back"></div>
+        <div class="garden-hill hill-front"></div>
+
+        <div class="garden-tree tree-a">
+            <div class="tree-top"></div>
+            <div class="tree-body"></div>
+        </div>
+        <div class="garden-tree tree-b">
+            <div class="tree-top"></div>
+            <div class="tree-body"></div>
+        </div>
+
+        <div class="garden-flower flower-a">✿</div>
+        <div class="garden-flower flower-b">✿</div>
+        <div class="garden-flower flower-c">✿</div>
+
+        <div class="garden-desk">
+            <div class="garden-desk-top"></div>
+            <div class="garden-desk-leg left"></div>
+            <div class="garden-desk-leg right"></div>
+            <div class="garden-book"></div>
+            <div class="garden-laptop"></div>
+        </div>
+    </div>
+
+    <!-- PHONG 2: NHA KINH DEM -->
+    <div class="room-scene night-scene">
+        <div class="night-sky">
+            <div class="night-moon"></div>
+            <span class="night-star star-a">✦</span>
+            <span class="night-star star-b">✧</span>
+            <span class="night-star star-c">✦</span>
+            <span class="night-star star-d">✧</span>
+        </div>
+
+        <div class="glasshouse">
+            <div class="glass-roof"></div>
+            <div class="glass-wall">
+                <div class="glass-frame vertical-a"></div>
+                <div class="glass-frame vertical-b"></div>
+                <div class="glass-frame vertical-c"></div>
+                <div class="glass-frame horizontal-a"></div>
+                <div class="glass-frame horizontal-b"></div>
+            </div>
+        </div>
+
+        <div class="hanging-lamp lamp-a"></div>
+        <div class="hanging-lamp lamp-b"></div>
+        <div class="hanging-lamp lamp-c"></div>
+
+        <div class="night-plant plant-a">🌿</div>
+        <div class="night-plant plant-b">🌷</div>
+        <div class="night-plant plant-c">🌿</div>
+        <div class="night-plant plant-d">🌸</div>
+
+        <div class="night-table">
+            <div class="night-table-top"></div>
+            <div class="night-table-leg left"></div>
+            <div class="night-table-leg right"></div>
+            <div class="night-book"></div>
+            <div class="night-laptop"></div>
+        </div>
+
+        <div class="night-firefly firefly-a"></div>
+        <div class="night-firefly firefly-b"></div>
+        <div class="night-firefly firefly-c"></div>
+
+        <div class="night-floor"></div>
+    </div>
+
+    <!-- PHONG 3: THU VIEN THU -->
+    <div class="room-scene library-scene">
+        <div class="library-wall"></div>
+
+        <div class="bookshelf shelf-left">
+            <div class="shelf-row row-a"></div>
+            <div class="shelf-row row-b"></div>
+            <div class="shelf-row row-c"></div>
+            <div class="shelf-books">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="library-window">
+            <div class="window-pane pane-a"></div>
+            <div class="window-pane pane-b"></div>
+            <div class="window-pane pane-c"></div>
+            <div class="window-pane pane-d"></div>
+            <div class="autumn-sunlight"></div>
+        </div>
+
+        <div class="bookshelf shelf-right">
+            <div class="shelf-row row-a"></div>
+            <div class="shelf-row row-b"></div>
+            <div class="shelf-row row-c"></div>
+            <div class="shelf-books">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="library-table">
+            <div class="library-table-top"></div>
+            <div class="library-table-leg left"></div>
+            <div class="library-table-leg right"></div>
+            <div class="library-lamp"></div>
+            <div class="library-book"></div>
+        </div>
+
+        <div class="library-carpet"></div>
+        <div class="falling-leaf leaf-a">🍂</div>
+        <div class="falling-leaf leaf-b">🍁</div>
+    </div>
+
+    </div>
+</section>
+
+        <!-- 右側功能區 -->
+        <aside class="room-sidebar">
+
+            <!-- 番茄鐘 -->
+            <section class="pomodoro-card">
+                <h2>⏰ 專注計時器</h2>
+
+                <p id="timerMode">POMODORO 25/5</p>
+
+                <div id="timer" class="timer">25:00</div>
+
+                <p class="timer-tip">
+                    專心學習，完成今天的目標。
+                </p>
+
+                <div class="custom-timer">
+                    <h3>⏰ 自訂專注時間</h3>
+
+                    <label for="focusMinutes">學習時間（分鐘）</label>
+                    <input
+                        type="number"
+                        id="focusMinutes"
+                        min="1"
+                        max="120"
+                        value="25"
+                    >
+
+                    <label for="breakMinutes">休息時間（分鐘）</label>
+                    <input
+                        type="number"
+                        id="breakMinutes"
+                        min="1"
+                        max="30"
+                        value="5"
+                    >
+
+                    <button id="applyTime" type="button">套用時間</button>
+                </div>
+
+                <div class="timer-buttons">
+                    <button id="startTimer" type="button">開始</button>
+                    <button id="pauseTimer" type="button">暫停</button>
+                    <button id="resetTimer" type="button">重設</button>
+                </div>
+            </section>
+
+            <!-- 房間音效 -->
+          
+<!-- MP3 Music Player -->
+
+<!-- STUDY GARDEN MUSIC PLAYER -->
+<section class="music-card">
+    <h2>♫ Study Garden 音樂播放器</h2>
+
+    <div class="song-player">
+        <div class="music-cover">
+            <span id="musicCoverIcon">🌸</span>
+        </div>
+
+        <div class="music-info">
+            <p class="music-label">NOW PLAYING</p>
+            <h3 id="songTitle">載入中...</h3>
+            <p class="music-artist">Study Garden · Room Music</p>
+        </div>
+
+        <audio id="musicPlayer" preload="metadata"></audio>
+
+        <div class="music-progress">
+            <span id="currentTime">0:00</span>
+            <input type="range" id="musicProgress"
+                   min="0" max="100" value="0">
+            <span id="duration">0:00</span>
+        </div>
+
+        <div class="music-controls">
+            <button id="prevSong" type="button" title="上一首">⏮</button>
+            <button id="playMusic" type="button" class="main-play">
+                ▶
+            </button>
+            <button id="nextSong" type="button" title="下一首">⏭</button>
+        </div>
+
+        <div class="music-volume">
+            <span>🔈</span>
+            <input type="range" id="musicVolume"
+                   min="0" max="1" step="0.01" value="0.7">
+            <span>🔊</span>
+        </div>
+
+        <p id="musicStatus">🌱 請按播放鍵，開始享受音樂！</p>
+    </div>
+</section>
+
+            <!-- 語音功能 -->
+            
+
+    <section class="voice-card">
+
+    <h2>🎙 語音設定</h2>
+
+    <button type="button" id="micBtn">
+        🎤 開啟麥克風
+    </button>
+
+    <button type="button" id="listenBtn">
+        🔊 聆聽：開啟
+    </button>
+
+    <p id="voiceStatus">
+        等待其他成員加入...
+    </p>
+
+    <div id="remoteAudios"></div>
+
+    <div id="voiceMembers">
+        🌱 語音房間成員
+    </div>
+
+
+</section>
+
+        </aside>
+
+        <!-- 房間成員 -->
+        <section class="members-card">
+            <h2>👥 房間成員</h2>
+            <p>目前在線成員</p>
+
+            <div class="member-list">
+                🌱 你
+            </div>
+        </section>
+
+        <!-- 即時聊天室 -->
+        <section class="chat-card">
+            <h2>💬 即時聊天室</h2>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="system-message">
+                    歡迎來到 Study Garden！
+                </div>
+            </div>
+
+            <form id="chatForm">
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="輸入訊息..."
+                    autocomplete="off"
+                >
+                <button type="submit">傳送</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Study Garden · 一起專心學習，讓夢想慢慢成長。🌱
+    </footer>
+
+   <script type="module" src="room.js"></script>
+
+</body>
+</html>
