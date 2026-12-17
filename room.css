@@ -2590,3 +2590,458 @@ body.library-theme .pomodoro-card #timer {
 .pomodoro-card label {
     color: inherit;
 }
+
+/* =====================================
+   STUDY GARDEN - COZY ANIME CHAT
+===================================== */
+
+/* Khung chat */
+.chat-card {
+    border-radius: 22px !important;
+    padding: 24px !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chat-card h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+/* Khu vực hiển thị tin nhắn */
+.chat-messages {
+    height: 300px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    padding: 18px !important;
+    margin-bottom: 16px !important;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,.5), transparent 30%),
+        var(--scene) !important;
+
+    border: 2px solid var(--border) !important;
+    border-radius: 17px !important;
+    scroll-behavior: smooth;
+}
+
+/* Thanh cuộn */
+.chat-messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 20px;
+}
+
+/* Bong bóng tin nhắn */
+.chat-messages .my-message {
+    max-width: 85%;
+    width: fit-content;
+    padding: 11px 15px;
+
+    background: var(--panel);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 5px 17px 17px 17px;
+
+    box-shadow: 2px 3px 0 var(--shadow);
+
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+
+    animation: chatBubbleIn 0.3s ease both;
+}
+
+/* Tin nhắn hệ thống */
+.chat-messages .system-message {
+    align-self: center;
+    max-width: 90%;
+    padding: 9px 15px;
+
+    background: var(--panel);
+    color: var(--text);
+
+    border: 1px dashed var(--border);
+    border-radius: 20px;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Hiệu ứng tin nhắn mới */
+@keyframes chatBubbleIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Khung nhập tin nhắn */
+#chatForm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px;
+
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+#chatInput {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+
+    padding: 10px 14px !important;
+
+    background: transparent !important;
+    color: var(--text) !important;
+
+    border: none !important;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#chatInput::placeholder {
+    color: var(--text);
+    opacity: .55;
+}
+
+#chatInput:focus {
+    outline: none;
+}
+
+/* Nút gửi */
+#chatForm button {
+    min-width: 85px;
+    height: 44px;
+
+    border: none !important;
+    border-radius: 13px;
+
+    background: var(--primary) !important;
+    color: var(--panel) !important;
+
+    box-shadow: 0 3px 0 var(--shadow) !important;
+
+    transition: .2s ease;
+}
+
+#chatForm button:hover {
+    background: var(--accent) !important;
+    color: var(--text) !important;
+    transform: translateY(-2px);
+}
+
+#chatForm button:active {
+    transform: translateY(1px);
+}
+
+/* Phòng Night */
+body.night-theme .chat-messages .my-message {
+    box-shadow: 2px 3px 0 #a92e83;
+}
+
+/* Phòng Library */
+body.library-theme .chat-messages .my-message {
+    background: #fff1d7;
+    color: #49321f;
+    border-color: #9b7045;
+    box-shadow: 2px 3px 0 #c99a62;
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    .chat-card {
+        padding: 15px !important;
+    }
+
+    .chat-messages {
+        height: 260px !important;
+        padding: 12px !important;
+    }
+
+    .chat-messages .my-message {
+        max-width: 92%;
+        font-size: 13px;
+    }
+
+    #chatForm button {
+        min-width: 65px;
+        padding: 8px;
+    }
+}
+
+/* ===== LIBRARY LOGO - BETTER CONTRAST ===== */
+
+body.library-theme .logo {
+    color: #ffe8bd !important;
+    text-shadow: 2px 2px 0 #805333;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* NIGHT ROOM - POMODORO INPUT COLORS */
+
+body.night-theme .pomodoro-card .custom-timer input {
+    background: #352d68 !important;
+    color: #f0eaff !important;
+    border: 2px solid #65e1dc !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 8px rgba(101, 225, 220, 0.15);
+}
+
+body.night-theme .pomodoro-card .custom-timer input:focus {
+    background: #403779 !important;
+    border-color: #f05aa9 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(240, 90, 169, 0.2);
+}
+
+body.night-theme .pomodoro-card .custom-timer label {
+    color: #e4dcff !important;
+}
+
+/* GARDEN ROOM - POMODORO INPUT COLORS */
+
+body.garden-theme .pomodoro-card .custom-timer input {
+    background: #e5f4dc !important;
+    color: #315d43 !important;
+    border: 2px solid #75a77b !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 8px rgba(117, 167, 123, 0.15);
+}
+
+body.garden-theme .pomodoro-card .custom-timer input:focus {
+    background: #f4ffed !important;
+    border-color: #315d43 !important;
+    color: #294b38 !important;
+    box-shadow: 0 0 0 3px rgba(117, 167, 123, 0.2);
+}
+
+body.garden-theme .pomodoro-card .custom-timer label {
+    color: #294b38 !important;
+}
+
+/* ===== CUSTOM NUMBER SPINNER BUTTONS ===== */
+
+/* Hiển thị nút tăng giảm rõ hơn */
+.pomodoro-card .custom-timer input[type="number"] {
+    padding-right: 12px !important;
+}
+
+/* Garden - xanh lá */
+body.garden-theme
+.pomodoro-card input[type="number"]::-webkit-inner-spin-button {
+    opacity: 1;
+    cursor: pointer;
+    filter: sepia(1) saturate(2) hue-rotate(75deg);
+}
+
+/* Night - xanh cyan */
+body.night-theme
+.pomodoro-card input[type="number"]::-webkit-inner-spin-button {
+    opacity: 1;
+    cursor: pointer;
+    filter: sepia(1) saturate(4) hue-rotate(135deg);
+}
+
+/* Library - nâu vàng */
+body.library-theme
+.pomodoro-card input[type="number"]::-webkit-inner-spin-button {
+    opacity: 1;
+    cursor: pointer;
+    filter: sepia(1) saturate(2) hue-rotate(345deg);
+}
+
+/* ===== CUSTOM POMODORO PLUS MINUS BUTTONS ===== */
+
+.pomodoro-card input[type="number"]::-webkit-inner-spin-button,
+.pomodoro-card input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.pomodoro-card input[type="number"] {
+    appearance: textfield;
+}
+
+.time-input-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.time-input-control input {
+    flex: 1;
+    min-width: 0;
+}
+
+.time-step-buttons {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.time-step-buttons button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 23px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .2s ease;
+}
+
+.time-step-buttons button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.time-step-buttons button:active {
+    transform: scale(.92);
+}
+
+/* Garden */
+body.garden-theme .time-step-buttons button {
+    background: #315d43;
+    color: white;
+    border: 2px solid #75a77b;
+    box-shadow: 2px 3px 0 #9ac9a5;
+}
+
+/* Night */
+body.night-theme .time-step-buttons button {
+    background: #403779;
+    color: #65e1dc;
+    border: 2px solid #65e1dc;
+    box-shadow: 2px 3px 0 #a92e83;
+}
+
+/* Library */
+body.library-theme .time-step-buttons button {
+    background: #805333;
+    color: #fff1d7;
+    border: 2px solid #c99a62;
+    box-shadow: 2px 3px 0 #a66b32;
+}
+
+@media (max-width: 600px) {
+    .time-step-buttons button {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* ===== FIX PLUS MINUS BUTTONS ===== */
+
+.pomodoro-card .custom-timer .time-step-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+}
+
+.pomodoro-card .custom-timer .time-step-buttons button {
+    grid-column: auto !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 38px !important;
+    font-size: 21px !important;
+    line-height: 1 !important;
+}
+
+/* ===== FIX FOUR POMODORO ACTION BUTTONS ===== */
+
+.pomodoro-card .timer-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    flex-direction: unset !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+.pomodoro-card .timer-buttons button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    padding: 8px 4px !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    white-space: nowrap;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .pomodoro-card .timer-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* ===== FIX 4 POMODORO BUTTONS ONE ROW ===== */
+
+.pomodoro-card .timer-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    align-items: stretch;
+}
+
+.pomodoro-card .timer-buttons button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: 52px !important;
+    min-height: 52px !important;
+
+    padding: 5px 2px !important;
+    margin: 0 !important;
+
+    font-size: 15px !important;
+    white-space: nowrap !important;
+}
+
+/* Điện thoại: chia thành 2 hàng, mỗi hàng 2 nút */
+@media (max-width: 600px) {
+    .pomodoro-card .timer-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+

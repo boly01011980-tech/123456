@@ -200,39 +200,7 @@
         </div>
     </section>
 
-    <!-- 語音功能 -->
-    <section class="voice-card">
-        <div class="card-heading">
-            <div>
-                <span class="section-eyebrow">STUDY TOGETHER</span>
-                <h2>🎙 語音設定</h2>
-            </div>
-            <span class="voice-live-dot">● LIVE</span>
-        </div>
-
-        <div class="voice-buttons">
-            <button type="button" id="micBtn" class="voice-btn">
-                🎤 開啟麥克風
-            </button>
-
-            <button type="button" id="listenBtn" class="voice-btn">
-                🔊 聆聽：開啟
-            </button>
-        </div>
-
-        <p id="voiceStatus" class="voice-status">
-            🌱 等待語音連線...
-        </p>
-
-        <div id="remoteAudios"></div>
-
-        <div class="voice-member-area">
-            <h3>🎧 語音中的成員</h3>
-            <div id="voiceMembers">
-                <p class="empty-state">目前還沒有語音成員</p>
-            </div>
-        </div>
-    </section>
+  
     <!-- 下方：音樂播放器 -->
 <section class="music-card">
     <h2>♫ Study Garden 音樂播放器</h2>
@@ -296,23 +264,33 @@
     <h3>⏰ 自訂專注時間</h3>
 
     <label for="focusMinutes">學習時間（分鐘）</label>
-    <input
-        type="number"
-        id="focusMinutes"
-        min="1"
-        max="120"
-        value="25"
-    >
+   <div class="time-input-control">
+    <input type="number" id="focusMinutes"
+           min="1" max="120" value="25">
+
+    <div class="time-step-buttons">
+        <button type="button" data-target="focusMinutes"
+                data-step="-1">−</button>
+        <button type="button" data-target="focusMinutes"
+                data-step="1">+</button>
+    </div>
+</div>
 
     <label for="breakMinutes">休息時間（分鐘）</label>
-    <input
-        type="number"
-        id="breakMinutes"
-        min="1"
-        max="30"
-        value="5"
-    >
+    <div class="time-input-control">
+    <input type="number" id="breakMinutes"
+           min="1" max="30" value="5">
+
+    <div class="time-step-buttons">
+        <button type="button" data-target="breakMinutes"
+                data-step="-1">−</button>
+        <button type="button" data-target="breakMinutes"
+                data-step="1">+</button>
+    </div>
 </div>
+
+
+</div> <!-- Kết thúc custom-timer -->
 
 <div class="timer-buttons">
     <button id="applyTime" type="button">套用時間</button>
@@ -322,6 +300,7 @@
 </div>
 
 </section>
+
 
 
 <!-- 下方：即時聊天室 -->
