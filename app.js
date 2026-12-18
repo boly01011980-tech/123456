@@ -15,7 +15,10 @@ import {
     setDoc,
     getDoc,
     updateDoc,
-    serverTimestamp
+    serverTimestamp,
+    collection,
+    getDocs,
+    deleteDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 // =====================================
@@ -78,7 +81,217 @@ document.querySelectorAll(".room-card").forEach(card => {
 // =====================================
 // 4. TẠO MÃ PHÒNG NGẪU NHIÊN
 // =====================================
+// =====================================
+// STUDY GARDEN - GUEST ROOM POOL
+// 40 PHÒNG KHÁCH, MỖI PHÒNG TỐI ĐA 5 NGƯỜI
+// =====================================
 
+const guestRoomCodes = Array.from(
+    { length: 40 },
+    (_, index) => `G${String(index + 1).padStart(5, "0")}`
+);
+
+// Tạo 40 phòng nếu chưa tồn tại
+async function ensureGuestRoomPool() {
+
+    for (let i = 0; i < guestRoomCodes.length; i++) {
+
+        const code = guestRoomCodes[i];
+
+        const roomRef = doc(db, "rooms", code);
+        const roomSnapshot = await getDoc(roomRef);
+
+        if (!roomSnapshot.exists()) {
+
+            await setDoc(roomRef, {
+                creatorId: currentUser.uid,
+                name: `訪客自習室 ${String(i + 1).padStart(2, "0")}`,
+                createdAt: serverTimestamp(),
+                isActive: true
+            });
+
+            console.log("🌱 Guest room created:", code);
+        }
+    }
+}
+
+// Tự động tìm phòng còn chỗ
+async function enterGuestRoom() {
+
+    if (!currentUser) {
+        showAuthModal("login");
+        guestRoomMessage.textContent =
+            "請先以訪客身份登入。";
+        return;
+    }
+
+    if (!currentUser.isAnonymous) {
+        guestRoomMessage.textContent =
+            "此功能僅提供訪客帳號使用。";
+        return;
+    }
+
+    guestRoomButton.disabled = true;
+    guestRoomButton.textContent = "正在尋找房間...";
+
+    try {
+
+        guestRoomMessage.textContent =
+            "🌱 正在準備訪客自習室...";
+
+        // 1. Đảm bảo có 40 phòng
+        await ensureGuestRoomPool();
+
+        // 2. Tìm phòng còn chỗ
+        for (const code of guestRoomCodes) {
+
+            const roomRef = doc(db, "rooms", code);
+            const roomSnapshot = await getDoc(roomRef);
+
+            if (
+                !roomSnapshot.exists() ||
+                roomSnapshot.data().isActive === false
+            ) {
+                continue;
+            }
+
+            // 3. Đăng ký thành viên vào phòng
+            const memberRef = doc(
+                db,
+                "rooms",
+                code,
+                "members",
+                currentUser.uid
+            );
+
+            const memberSnapshot = await getDoc(memberRef);
+
+            if (memberSnapshot.exists()) {
+
+                await updateDoc(memberRef, {
+                    displayName: getCurrentDisplayName(),
+                    status: "studying",
+                    lastSeenAt: serverTimestamp()
+                });
+
+            } else {
+
+                await setDoc(memberRef, {
+                    uid: currentUser.uid,
+                    displayName: getCurrentDisplayName(),
+                    status: "studying",
+                    joinedAt: serverTimestamp(),
+                    lastSeenAt: serverTimestamp()
+                });
+            }
+
+            // 4. Kiểm tra số người
+            const membersSnapshot = await getDocs(
+                collection(db, "rooms", code, "members")
+            );
+
+            if (membersSnapshot.size <= 5) {
+
+                localStorage.setItem("sgRoomCode", code);
+
+                guestRoomMessage.textContent =
+                    `🌿 已安排至訪客自習室 ${code}`;
+
+                console.log("🌱 Guest assigned to:", code);
+
+                window.location.href =
+                    `room.html?id=private&code=${code}`;
+
+                return;
+
+            }
+
+            // Phòng đã đầy: xóa đăng ký và thử phòng kế tiếp
+            await deleteDoc(memberRef);
+        }
+
+        throw new Error("ALL_GUEST_ROOMS_FULL");
+
+    } catch (error) {
+
+        console.error("Guest Room Error:", error);
+
+        guestRoomMessage.textContent =
+            error.message === "ALL_GUEST_ROOMS_FULL"
+                ? "目前所有訪客自習室都已額滿，請稍後再試。"
+                : "加入訪客自習室失敗，請檢查 Firebase 權限。";
+
+    } finally {
+
+        guestRoomButton.disabled = false;
+        guestRoomButton.textContent =
+            "🌱 自動加入訪客自習室";
+    }
+}
+
+// Tạo giao diện tự động
+const guestRoomPanel = document.createElement("div");
+
+guestRoomPanel.id = "guestRoomPanel";
+
+Object.assign(guestRoomPanel.style, {
+    maxWidth: "720px",
+    margin: "35px auto 0",
+    padding: "25px",
+    background: "#f9f4df",
+    border: "3px solid #a9b994",
+    boxShadow: "5px 5px 0 #d2d9c2",
+    borderRadius: "18px",
+    textAlign: "center"
+});
+
+const guestRoomTitle = document.createElement("h3");
+guestRoomTitle.textContent = "🌿 訪客自習室";
+
+const guestRoomDescription = document.createElement("p");
+guestRoomDescription.textContent =
+    "系統將自動安排你進入 40 間訪客自習室中尚有空位的房間，每間最多 5 位成員。";
+
+const guestRoomButton = document.createElement("button");
+guestRoomButton.type = "button";
+guestRoomButton.textContent = "🌱 自動加入訪客自習室";
+
+Object.assign(guestRoomButton.style, {
+    marginTop: "15px",
+    padding: "12px 25px",
+    background: "#526e4d",
+    color: "#ffffff",
+    border: "2px solid #315f45",
+    borderRadius: "10px",
+    fontWeight: "bold",
+    cursor: "pointer"
+});
+
+const guestRoomMessage = document.createElement("p");
+guestRoomMessage.style.marginTop = "12px";
+
+guestRoomPanel.append(
+    guestRoomTitle,
+    guestRoomDescription,
+    guestRoomButton,
+    guestRoomMessage
+);
+
+const roomContainer = document.querySelector(
+    ".rooms-section .room-container"
+);
+
+if (roomContainer) {
+    roomContainer.insertAdjacentElement(
+        "afterend",
+        guestRoomPanel
+    );
+}
+
+guestRoomButton.addEventListener(
+    "click",
+    enterGuestRoom
+);
 function generateRoomCode() {
 
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

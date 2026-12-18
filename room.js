@@ -1,5 +1,8 @@
 import { auth, authReady, db } from "./firebase.js";
 import {
+    deleteUser
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
     collection,
     addDoc,
     query,
@@ -117,7 +120,8 @@ console.log("🌱 Room theme loaded:", currentRoom.theme);
 
 let currentUser;
 let myName;
-
+let activeMemberRef = null;
+let membershipRemoved = false;
 try {
 
     // Chờ Firebase kiểm tra tài khoản
@@ -192,7 +196,7 @@ if (isPrivateRoom) {
         "members",
         currentUser.uid
     );
-
+activeMemberRef = memberRef;
     const memberSnapshot = await getDoc(memberRef);
 
     if (memberSnapshot.exists()) {
@@ -258,9 +262,83 @@ if (isPrivateRoom) {
    15. WEBRTC GROUP VOICE CHAT
 ===================================== */
 
-/* =====================================
-   REALTIME ROOM MEMBERS
-===================================== */
+// =====================================
+// STUDY GARDEN - LEAVE ROOM
+// =====================================
+
+const leaveRoomButton = document.createElement("button");
+
+leaveRoomButton.type = "button";
+leaveRoomButton.textContent = "🚪 離開房間";
+
+Object.assign(leaveRoomButton.style, {
+    position: "fixed",
+    right: "24px",
+    bottom: "24px",
+    zIndex: "9999",
+    padding: "12px 20px",
+    border: "2px solid #315f45",
+    borderRadius: "12px",
+    background: "#315f45",
+    color: "#ffffff",
+    fontWeight: "700",
+    cursor: "pointer",
+    boxShadow: "0 4px 0 #a5c7a7"
+});
+
+document.body.appendChild(leaveRoomButton);
+
+leaveRoomButton.addEventListener("click", async () => {
+
+    const isGuest = currentUser.isAnonymous;
+
+    const confirmed = confirm(
+        isGuest
+            ? "離開房間並刪除訪客帳號？"
+            : "確定要離開目前的自習室嗎？"
+    );
+
+    if (!confirmed) return;
+
+    leaveRoomButton.disabled = true;
+    leaveRoomButton.textContent = "離開中...";
+
+    try {
+
+        if (activeMemberRef && !membershipRemoved) {
+            await deleteDoc(activeMemberRef);
+            membershipRemoved = true;
+        }
+
+        if (isGuest && auth.currentUser) {
+            await deleteUser(auth.currentUser);
+
+            localStorage.removeItem("sgName");
+            localStorage.removeItem("sgRoomCode");
+
+            console.log("🌱 訪客帳號已刪除！");
+        }
+
+        window.location.replace("./index.html");
+
+    } catch (error) {
+
+        console.error("Leave Room Error:", error);
+
+        alert(
+            membershipRemoved
+                ? "已離開房間，但訪客帳號刪除失敗。請查看 Console。"
+                : "離開房間失敗，請檢查 Firebase 權限。"
+        );
+
+        leaveRoomButton.disabled = false;
+        leaveRoomButton.textContent = "🚪 離開房間";
+    }
+});
+
+// =====================================
+// REALTIME ROOM MEMBERS
+// =====================================
 
 const memberListElement = document.querySelector("#memberList");
 const memberCountElement = document.querySelector("#memberCount");
