@@ -1,7 +1,4 @@
-import { auth, db } from "./firebase.js";
-
-import { signInAnonymously } from
-"https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { auth, authReady, db } from "./firebase.js";
 import {
     collection,
     addDoc,
@@ -114,24 +111,45 @@ document.body.classList.add(
 );
 
 console.log("🌱 Room theme loaded:", currentRoom.theme);
-
-const myName = localStorage.getItem("sgName") ||
-    "學習者" + Math.floor(1000 + Math.random() * 9000);
-
-localStorage.setItem("sgName", myName);
+// =====================================
+// 取得目前登入的 Firebase 使用者
+// =====================================
 
 let currentUser;
+let myName;
 
 try {
 
-    // 1. 登入 Firebase
-    const credential = auth.currentUser
-        ? { user: auth.currentUser }
-        : await signInAnonymously(auth);
+    // Chờ Firebase kiểm tra tài khoản
+    currentUser = await authReady;
 
-    currentUser = credential.user;
+    // Nếu chưa đăng nhập thì quay về trang chủ
+    if (!currentUser) {
+        alert("請先登入或以訪客身份進入！");
+        window.location.replace("index.html");
+        throw new Error("AUTH_REQUIRED");
+    }
+
+    // Lấy tên theo loại tài khoản
+    if (currentUser.isAnonymous) {
+
+        myName = localStorage.getItem("sgName") || "🌱 訪客";
+
+    } else {
+
+        myName =
+            currentUser.displayName ||
+            currentUser.email?.split("@")[0] ||
+            "學習者";
+
+    }
 
     console.log("Firebase 登入成功：", currentUser.uid);
+    console.log("目前使用者名稱：", myName);
+
+    // =====================================
+    // Tiếp tục code cũ bên dưới
+    // =====================================
 
     // 2. 取得房間資料
 const roomRef = doc(db, "rooms", roomKey);
@@ -223,7 +241,12 @@ if (isPrivateRoom) {
 
 } catch (error) {
 
+
     console.error("Firebase Room Error:", error);
+
+    if (error.message === "AUTH_REQUIRED") {
+        throw error;
+    }
 
     if (error.message !== "Study room is full") {
         alert("房間連線失敗，請檢查 Firebase Authentication 和 Firestore Rules。");
@@ -548,19 +571,49 @@ if (!currentRoom.chatEnabled) {
     
     const messagesRef = collection(db, "rooms", roomKey, "messages");
 
-    // 即時接收訊息
-    const q = query(messagesRef, orderBy("createdAt"), limit(50));
-    onSnapshot(q, function (snapshot) {
-        chatMessages.innerHTML = "";
-        snapshot.forEach(function (doc) {
-            const data = doc.data();
-            const el = document.createElement("div");
-            el.classList.add("my-message");
-            el.textContent = `${data.name}：${data.text}`;   // textContent: tránh chèn HTML
-            chatMessages.appendChild(el);
-        });
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+   
+// 即時接收訊息
+const q = query(messagesRef, orderBy("createdAt"), limit(50));
+
+onSnapshot(q, function (snapshot) {
+    chatMessages.innerHTML = "";
+
+    snapshot.forEach(function (doc) {
+        const data = doc.data();
+
+        const isMine =
+            data.senderId &&
+            auth.currentUser &&
+            data.senderId === auth.currentUser.uid;
+
+        const message = document.createElement("div");
+        message.classList.add("chat-message");
+
+        message.classList.add(
+            isMine ? "own-message" : "other-message"
+        );
+
+        const bubble = document.createElement("div");
+        bubble.classList.add("message-bubble");
+
+        const sender = document.createElement("div");
+        sender.classList.add("message-sender");
+        sender.textContent = isMine ? "我" : (data.name || "學習者");
+
+        const content = document.createElement("div");
+        content.classList.add("message-text");
+        content.textContent = data.text || "";
+
+        bubble.appendChild(sender);
+        bubble.appendChild(content);
+        message.appendChild(bubble);
+
+        chatMessages.appendChild(message);
     });
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+});
+
 
     // 傳送訊息
 chatForm.addEventListener("submit", async function (event) {
@@ -572,12 +625,12 @@ chatForm.addEventListener("submit", async function (event) {
     chatInput.value = "";
 
     try {
-        await addDoc(messagesRef, {
-            name: myName,
-            text: text.slice(0, 300),
-            createdAt: serverTimestamp()
-        });
-
+       await addDoc(messagesRef, {
+    name: myName,
+    senderId: auth.currentUser.uid,
+    text: text.slice(0, 300),
+    createdAt: serverTimestamp()
+});
     } catch (err) {
         console.error("傳送失敗：", err);
     }

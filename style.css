@@ -1283,3 +1283,440 @@ body.library-theme .pixel-scene::after {
         font-size: 22px;
     }
 }
+
+/* =====================================
+   CHAT - LEFT & RIGHT MESSAGE BUBBLES
+===================================== */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px !important;
+}
+
+/* Mỗi tin nhắn */
+.chat-message {
+    display: flex;
+    width: 100%;
+    animation: chatBubbleIn .25s ease;
+}
+
+/* Tin nhắn của mình - bên phải */
+.chat-message.own-message {
+    justify-content: flex-end;
+}
+
+/* Tin nhắn bạn cùng phòng - bên trái */
+.chat-message.other-message {
+    justify-content: flex-start;
+}
+
+/* Bong bóng chung */
+.message-bubble {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 17px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    box-shadow: 2px 3px 0 var(--shadow);
+}
+
+/* Tin nhắn của mình */
+.own-message .message-bubble {
+    border-bottom-right-radius: 5px;
+}
+
+/* Tin nhắn bạn bè */
+.other-message .message-bubble {
+    border-bottom-left-radius: 5px;
+}
+
+/* Tên người gửi */
+.message-sender {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    opacity: .8;
+}
+
+/* Nội dung */
+.message-text {
+    font-size: 15px;
+    white-space: pre-wrap;
+}
+
+/* Garden */
+body.garden-theme .own-message .message-bubble {
+    background: #315d43;
+    color: #ffffff;
+    border: 1px solid #244b35;
+}
+
+body.garden-theme .other-message .message-bubble {
+    background: #f7ffef;
+    color: #294b38;
+    border: 1px solid #75a77b;
+}
+
+/* Night */
+body.night-theme .own-message .message-bubble {
+    background: #6555a5;
+    color: #ffffff;
+    border: 1px solid #65e1dc;
+    box-shadow: 2px 3px 0 #a92e83;
+}
+
+body.night-theme .other-message .message-bubble {
+    background: #352d68;
+    color: #f0eaff;
+    border: 1px solid #65e1dc;
+}
+
+/* Library */
+body.library-theme .own-message .message-bubble {
+    background: #805333;
+    color: #fff8e9;
+    border: 1px solid #c99a62;
+}
+
+body.library-theme .other-message .message-bubble {
+    background: #fff1d7;
+    color: #49321f;
+    border: 1px solid #c99a62;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .message-bubble {
+        max-width: 88%;
+        padding: 10px 13px;
+    }
+
+    .message-text {
+        font-size: 14px;
+    }
+}
+
+/* ===== ACCOUNT NAVIGATION ===== */
+
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.navbar nav {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+}
+
+.account-area {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-area button {
+    padding: 9px 19px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.account-area .login-btn {
+    background: #f7f9ef;
+    color: #456b46;
+    border: 2px solid #829b70;
+}
+
+.account-area .signup-btn {
+    background: #587c5b;
+    color: white;
+    border: 2px solid #456b51;
+    box-shadow: 3px 4px 0 #b8c9ad;
+}
+
+.account-area button:hover {
+    transform: translateY(-3px);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 850px) {
+    .navbar {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        grid-column: 1;
+        grid-row: 1;
+        flex-wrap: wrap;
+    }
+
+    .account-area {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: center;
+    }
+}
+/* =====================================
+   STUDY GARDEN - AUTH MODAL
+===================================== */
+
+.auth-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-modal.show {
+    display: flex;
+    animation: authFadeIn 0.25s ease;
+}
+
+.auth-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(32, 58, 42, 0.6);
+    backdrop-filter: blur(5px);
+}
+
+.auth-modal-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 440px);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 35px 30px 25px;
+    background: #f7f9e9;
+    border: 3px solid #456b51;
+    border-radius: 24px;
+    box-shadow: 8px 9px 0 #a9c9a8;
+
+    text-align: center;
+    animation: authPop 0.3s ease;
+}
+
+.auth-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    color: #54745b;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.auth-modal-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+
+    background: #e1eedb;
+    border: 2px solid #829b70;
+    border-radius: 50%;
+    font-size: 36px;
+}
+
+.auth-modal-subtitle {
+    color: #91a58a;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.auth-modal-card h2 {
+    margin: 8px 0;
+    color: #315b40;
+    font-size: 24px;
+}
+
+.auth-modal-description {
+    color: #71866f;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Tab đăng nhập và đăng ký */
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    margin-bottom: 20px;
+
+    background: #e5eddd;
+    border-radius: 12px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: #54745b;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-tab.active {
+    background: #587c5b;
+    color: white;
+    box-shadow: 2px 3px 0 #b8c9ad;
+}
+
+/* Biểu mẫu */
+.auth-modal-card form {
+    text-align: left;
+}
+
+.auth-modal-card form[hidden] {
+    display: none !important;
+}
+
+.auth-modal-card label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #3e6449;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.auth-modal-card input {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 2px solid #b6c9a8;
+    border-radius: 11px;
+    outline: none;
+
+    background: #fffef5;
+    color: #315b40;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.auth-modal-card input:focus {
+    border-color: #477a57;
+    box-shadow: 0 0 0 3px rgba(71, 122, 87, 0.12);
+}
+
+.auth-message {
+    min-height: 18px;
+    margin: 8px 0;
+    color: #b45c4d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Nút xác nhận */
+.auth-submit,
+.auth-guest-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.auth-submit {
+    background: #477a57;
+    color: white;
+    border: 2px solid #365f48;
+    box-shadow: 3px 4px 0 #a9c9a8;
+}
+
+.auth-guest-btn {
+    background: #fff4d6;
+    color: #765b3b;
+    border: 2px solid #c9a675;
+}
+
+.auth-submit:hover,
+.auth-guest-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.04);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: #91a58a;
+    font-size: 12px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #cbd8c2;
+}
+
+.auth-modal-footer {
+    margin-top: 20px;
+    color: #91a58a;
+    font-size: 12px;
+}
+
+@keyframes authFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes authPop {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Điện thoại */
+@media (max-width: 480px) {
+    .auth-modal-card {
+        padding: 32px 20px 22px;
+    }
+
+    .auth-modal-card h2 {
+        font-size: 21px;
+    }
+}

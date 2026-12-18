@@ -4,7 +4,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {
     getAuth,
-    signInAnonymously,
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
@@ -21,26 +20,27 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
+// Initialize Firestore
+export const db = getFirestore(app);
+
+console.log("🌱 Study Garden Firebase connected!");
 
 // Initialize Authentication and Firestore
 export const auth = getAuth(app);
 // Anonymous login
+// Chờ Firebase kiểm tra trạng thái đăng nhập hiện tại
+// Không tự động đăng nhập khách nữa
 export const authReady = new Promise((resolve, reject) => {
-    onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            resolve(user);
-            return;
-        }
+    let unsubscribe = () => {};
 
-        try {
-            const result = await signInAnonymously(auth);
-            resolve(result.user);
-        } catch (error) {
-            console.error("Anonymous login failed:", error);
+    unsubscribe = onAuthStateChanged(
+        auth,
+        (user) => {
+            unsubscribe();
+            resolve(user);
+        },
+        (error) => {
             reject(error);
         }
-    });
+    );
 });
-export const db = getFirestore(app);
-
-console.log("🌱 Study Garden Firebase connected!");

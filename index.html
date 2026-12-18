@@ -16,11 +16,27 @@
     <header class="navbar">
         <div class="logo">🌱 Study Garden</div>
 
-        <nav>
-            <a href="#home">首頁</a>
-            <a href="#rooms">自習室</a>
-            <a href="#garden">我的花園</a>
-        </nav>
+      <nav>
+    <a href="#home">首頁</a>
+    <a href="#rooms">自習室</a>
+    <a href="#garden">我的花園</a>
+</nav>
+
+<!-- 使用者帳戶 -->
+<div class="account-area" id="accountArea">
+    <button type="button" class="login-btn" id="loginBtn">
+        登入
+    </button>
+
+    <button type="button" class="signup-btn" id="signupBtn">
+        註冊
+    </button>
+
+    <div class="user-profile" id="userProfile" hidden>
+        <span id="userDisplayName"></span>
+        <button type="button" id="logoutBtn">登出</button>
+    </div>
+</div>
 
         
     </header>
@@ -293,6 +309,162 @@
 </div>
 
     <script type="module" src="app.js"></script>
+    <!-- =====================================
+     STUDY GARDEN - AUTHENTICATION MODAL
+===================================== -->
+
+<div class="auth-modal" id="authModal" aria-hidden="true">
+
+    <div class="auth-modal-overlay" id="authModalOverlay"></div>
+
+    <div class="auth-modal-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="authModalTitle">
+
+        <button type="button"
+                class="auth-modal-close"
+                id="authModalClose">×</button>
+
+        <div class="auth-modal-icon">🌱</div>
+
+        <p class="auth-modal-subtitle">
+            STUDY GARDEN · GROW TOGETHER
+        </p>
+
+        <h2 id="authModalTitle">歡迎回到 Study Garden</h2>
+
+        <p class="auth-modal-description">
+            登入帳號，繼續你的學習旅程。
+        </p>
+
+        <!-- Chuyển đổi Đăng nhập / Đăng ký -->
+        <div class="auth-tabs">
+
+            <button type="button"
+                    id="showLoginTab"
+                    class="auth-tab active">
+                登入
+            </button>
+
+            <button type="button"
+                    id="showSignupTab"
+                    class="auth-tab">
+                註冊
+            </button>
+
+        </div>
+
+        <!-- FORM ĐĂNG NHẬP -->
+        <form id="authLoginForm">
+
+            <label for="loginEmail">電子郵件</label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="請輸入電子郵件"
+                autocomplete="email"
+                required
+            >
+
+            <label for="loginPassword">密碼</label>
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="請輸入密碼"
+                autocomplete="current-password"
+                required
+            >
+
+            <p class="auth-message" id="loginMessage"
+               aria-live="polite"></p>
+
+            <button type="submit" class="auth-submit">
+                🌿 登入帳號
+            </button>
+
+        </form>
+
+        <!-- FORM ĐĂNG KÝ -->
+        <form id="authSignupForm" hidden>
+
+            <label for="signupName">使用者名稱</label>
+
+            <input
+                type="text"
+                id="signupName"
+                maxlength="30"
+                placeholder="請輸入你的名稱"
+                autocomplete="nickname"
+                required
+            >
+
+            <label for="signupEmail">電子郵件</label>
+
+            <input
+                type="email"
+                id="signupEmail"
+                placeholder="請輸入電子郵件"
+                autocomplete="email"
+                required
+            >
+
+            <label for="signupPassword">密碼</label>
+
+            <input
+                type="password"
+                id="signupPassword"
+                minlength="6"
+                placeholder="至少 6 個字元"
+                autocomplete="new-password"
+                required
+            >
+
+            <p class="auth-message" id="signupMessage"
+               aria-live="polite"></p>
+
+            <button type="submit" class="auth-submit">
+                ✨ 建立帳號
+            </button>
+
+        </form>
+
+        <!-- PHÂN CÁCH -->
+        <div class="auth-divider">
+            <span>或</span>
+        </div>
+
+        <!-- ĐĂNG NHẬP KHÁCH -->
+        <form id="authGuestForm">
+
+            <label for="guestName">訪客名稱</label>
+
+            <input
+                type="text"
+                id="guestName"
+                maxlength="30"
+                placeholder="請輸入你想使用的名稱"
+                autocomplete="off"
+                required
+            >
+
+            <p class="auth-message" id="guestMessage"
+               aria-live="polite"></p>
+
+            <button type="submit" class="auth-guest-btn">
+                🌼 以訪客身份進入
+            </button>
+
+        </form>
+
+        <p class="auth-modal-footer">
+            一起專心學習，讓夢想慢慢成長。🌷
+        </p>
+
+    </div>
+</div>
 
 </body>
 </html>

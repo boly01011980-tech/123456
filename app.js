@@ -2,7 +2,14 @@
 // STUDY GARDEN - APP.JS
 
 import { auth, authReady, db } from "./firebase.js";
-
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signInAnonymously,
+    signOut,
+    updateProfile,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
     doc,
     setDoc,
@@ -12,17 +19,21 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 // =====================================
-// 1. KHỞI TẠO NGƯỜI DÙNG ẨN DANH
+// 1. KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP
 // =====================================
 
 let currentUser = null;
 
 try {
     currentUser = await authReady;
-    console.log("Study Garden UID:", currentUser.uid);
+
+    console.log(
+        "Study Garden UID:",
+        currentUser?.uid || "尚未登入"
+    );
+
 } catch (error) {
-    console.error("Anonymous login failed:", error);
-    alert("Firebase 登入失敗，請稍後再試。");
+    console.error("Firebase Auth Error:", error);
 }
 
 // =====================================
@@ -126,11 +137,12 @@ createRoomOverlay?.addEventListener("click", hideCreateRoomModal);
 // Tạo phòng
 async function handleCreateRoom() {
 
-    if (!currentUser) {
-        createRoomMessage.textContent =
-            "Firebase 尚未登入，請重新整理頁面。";
-        return;
-    }
+   if (!currentUser) {
+    showAuthModal("login");
+    createRoomMessage.textContent =
+        "請先登入或以訪客身份進入。";
+    return;
+}
 
     const cleanName = createRoomName.value.trim();
 
@@ -179,7 +191,7 @@ async function handleCreateRoom() {
 
             await setDoc(memberRef, {
                 uid: currentUser.uid,
-                displayName: "🌱 訪客",
+                displayName: getCurrentDisplayName(),
                 status: "studying",
                 joinedAt: serverTimestamp(),
                 lastSeenAt: serverTimestamp()
@@ -295,12 +307,12 @@ roomCodeInput?.addEventListener("input", () => {
 
 // Tham gia phòng
 async function handleJoinRoom() {
-
-    if (!currentUser) {
-        roomModalMessage.textContent =
-            "Firebase 登入失敗，請重新整理頁面。";
-        return;
-    }
+if (!currentUser) {
+    showAuthModal("login");
+    roomModalMessage.textContent =
+        "請先登入或以訪客身份進入。";
+    return;
+}
 
     const code = roomCodeInput.value.trim().toUpperCase();
 
@@ -343,14 +355,14 @@ async function handleJoinRoom() {
 
         if (memberSnapshot.exists()) {
             await updateDoc(memberRef, {
-                displayName: "🌱 訪客",
+                displayName: getCurrentDisplayName(),
                 status: "studying",
                 lastSeenAt: serverTimestamp()
             });
         } else {
             await setDoc(memberRef, {
                 uid: currentUser.uid,
-                displayName: "🌱 訪客",
+                displayName: getCurrentDisplayName(),
                 status: "studying",
                 joinedAt: serverTimestamp(),
                 lastSeenAt: serverTimestamp()
@@ -392,13 +404,370 @@ roomCodeInput?.addEventListener("keydown", (event) => {
 
 
 // =====================================
-// 7. ẨN NÚT ĐĂNG NHẬP / ĐĂNG KÝ
+// 7. FIREBASE AUTHENTICATION
 // =====================================
 
-document.querySelector(".login-btn")?.remove();
-document.querySelector(".signup-btn")?.remove();
+// Các phần tử giao diện
+const authModal = document.querySelector("#authModal");
+const authModalOverlay = document.querySelector("#authModalOverlay");
+const authModalClose = document.querySelector("#authModalClose");
 
-console.log("🌱 Study Garden 已啟動！");
+const loginBtn = document.querySelector("#loginBtn");
+const signupBtn = document.querySelector("#signupBtn");
+const logoutBtn = document.querySelector("#logoutBtn");
+
+const userProfile = document.querySelector("#userProfile");
+const userDisplayName = document.querySelector("#userDisplayName");
+
+const loginForm = document.querySelector("#authLoginForm");
+const signupForm = document.querySelector("#authSignupForm");
+const guestForm = document.querySelector("#authGuestForm");
+
+const loginTab = document.querySelector("#showLoginTab");
+const signupTab = document.querySelector("#showSignupTab");
+
+const loginMessage = document.querySelector("#loginMessage");
+const signupMessage = document.querySelector("#signupMessage");
+const guestMessage = document.querySelector("#guestMessage");
+
+
+// Lấy tên hiển thị hiện tại
+function getCurrentDisplayName() {
+    if (!currentUser) return "學習者";
+
+    if (currentUser.isAnonymous) {
+        return localStorage.getItem("sgName") || "🌱 訪客";
+    }
+
+    return currentUser.displayName ||
+        currentUser.email?.split("@")[0] ||
+        "學習者";
+}
+
+
+// Cập nhật thanh tài khoản
+function updateAccountUI(user) {
+    currentUser = user;
+
+    if (user && user.isAnonymous &&
+        !localStorage.getItem("sgName")) {
+        const guestNumber = Math.floor(
+            1000 + Math.random() * 9000
+        );
+        localStorage.setItem("sgName", `訪客${guestNumber}`);
+    }
+
+    const isLoggedIn = Boolean(user);
+    const isGuest = Boolean(user?.isAnonymous);
+
+    // Nếu là tài khoản email thì hiện tên và đăng xuất
+    userProfile.hidden = !isLoggedIn;
+
+    // Khách vẫn có thể chuyển sang tài khoản email
+    loginBtn.hidden = isLoggedIn && !isGuest;
+    signupBtn.hidden = isLoggedIn && !isGuest;
+
+    if (isLoggedIn) {
+        userDisplayName.textContent =
+            `🌿 ${getCurrentDisplayName()}`;
+    }
+}
+
+
+// Chuyển giữa tab đăng nhập và đăng ký
+function setAuthMode(mode) {
+    const isLogin = mode === "login";
+
+    loginForm.hidden = !isLogin;
+    signupForm.hidden = isLogin;
+
+    loginTab.classList.toggle("active", isLogin);
+    signupTab.classList.toggle("active", !isLogin);
+
+    loginMessage.textContent = "";
+    signupMessage.textContent = "";
+    guestMessage.textContent = "";
+
+    document.querySelector("#authModalTitle").textContent =
+        isLogin
+            ? "歡迎回到 Study Garden"
+            : "加入 Study Garden";
+
+    document.querySelector(".auth-modal-description").textContent =
+        isLogin
+            ? "登入帳號，繼續你的學習旅程。"
+            : "建立帳號，開始你的學習旅程。";
+}
+
+
+// Mở cửa sổ
+function showAuthModal(mode = "login") {
+    if (!authModal) return;
+
+    setAuthMode(mode);
+
+    authModal.classList.add("show");
+    authModal.setAttribute("aria-hidden", "false");
+}
+
+
+// Đóng cửa sổ
+function hideAuthModal() {
+    if (!authModal) return;
+
+    authModal.classList.remove("show");
+    authModal.setAttribute("aria-hidden", "true");
+}
+
+
+// Nút đăng nhập / đăng ký
+loginBtn?.addEventListener("click", () => {
+    showAuthModal("login");
+});
+
+signupBtn?.addEventListener("click", () => {
+    showAuthModal("signup");
+});
+
+loginTab?.addEventListener("click", () => {
+    setAuthMode("login");
+});
+
+signupTab?.addEventListener("click", () => {
+    setAuthMode("signup");
+});
+
+authModalClose?.addEventListener("click", hideAuthModal);
+authModalOverlay?.addEventListener("click", hideAuthModal);
+
+
+// Chuyển lỗi Firebase thành thông báo dễ hiểu
+function getAuthErrorMessage(error) {
+    switch (error.code) {
+        case "auth/invalid-email":
+            return "電子郵件格式不正確。";
+
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential":
+            return "電子郵件或密碼錯誤。";
+
+        case "auth/email-already-in-use":
+            return "此電子郵件已經註冊。";
+
+        case "auth/weak-password":
+            return "密碼強度不足，請至少輸入 6 個字元。";
+
+        case "auth/too-many-requests":
+            return "登入次數過多，請稍後再試。";
+
+        case "auth/network-request-failed":
+            return "網路連線失敗，請檢查網路。";
+
+        default:
+            return "操作失敗，請稍後再試。";
+    }
+}
+
+
+// -------------------------------------
+// A. ĐĂNG NHẬP EMAIL + PASSWORD
+// -------------------------------------
+
+loginForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.querySelector("#loginEmail")
+        .value.trim();
+
+    const password = document.querySelector("#loginPassword")
+        .value;
+
+    const submitButton = loginForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    loginMessage.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = "登入中...";
+
+    try {
+        const result = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        currentUser = result.user;
+        updateAccountUI(currentUser);
+
+        hideAuthModal();
+        loginForm.reset();
+
+        console.log("登入成功：", currentUser.uid);
+
+    } catch (error) {
+        console.error("Login Error:", error);
+        loginMessage.textContent =
+            getAuthErrorMessage(error);
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "🌿 登入帳號";
+    }
+});
+
+
+// -------------------------------------
+// B. ĐĂNG KÝ TÀI KHOẢN MỚI
+// -------------------------------------
+
+signupForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = document.querySelector("#signupName")
+        .value.trim();
+
+    const email = document.querySelector("#signupEmail")
+        .value.trim();
+
+    const password = document.querySelector("#signupPassword")
+        .value;
+
+    if (!name) {
+        signupMessage.textContent = "請輸入使用者名稱。";
+        return;
+    }
+
+    const submitButton = signupForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    signupMessage.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = "建立中...";
+
+    try {
+        const result = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        await updateProfile(result.user, {
+            displayName: name
+        });
+
+        currentUser = auth.currentUser;
+        updateAccountUI(currentUser);
+
+        hideAuthModal();
+        signupForm.reset();
+
+        console.log("註冊成功：", currentUser.uid);
+
+    } catch (error) {
+        console.error("Signup Error:", error);
+        signupMessage.textContent =
+            getAuthErrorMessage(error);
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "✨ 建立帳號";
+    }
+});
+
+
+// -------------------------------------
+// C. ĐĂNG NHẬP VỚI TƯ CÁCH KHÁCH
+// -------------------------------------
+
+guestForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = document.querySelector("#guestName")
+        .value.trim();
+
+    if (!name) {
+        guestMessage.textContent = "請輸入訪客名稱。";
+        return;
+    }
+
+    const submitButton = guestForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    guestMessage.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = "進入中...";
+
+    try {
+        // Lưu tên khách trước khi đăng nhập
+        localStorage.setItem("sgName", name);
+
+        let user;
+
+        // Nếu đã có tài khoản khách thì dùng lại UID đó
+        if (auth.currentUser?.isAnonymous) {
+            user = auth.currentUser;
+        } else {
+            const result = await signInAnonymously(auth);
+            user = result.user;
+        }
+
+        currentUser = user;
+        updateAccountUI(currentUser);
+
+        hideAuthModal();
+        guestForm.reset();
+
+        console.log("訪客登入成功：", currentUser.uid);
+
+    } catch (error) {
+        console.error("Guest Login Error:", error);
+        guestMessage.textContent =
+            getAuthErrorMessage(error);
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent =
+            "🌼 以訪客身份進入";
+    }
+});
+
+
+// -------------------------------------
+// D. ĐĂNG XUẤT
+// -------------------------------------
+
+logoutBtn?.addEventListener("click", async () => {
+    try {
+        await signOut(auth);
+
+        localStorage.removeItem("sgName");
+
+        currentUser = null;
+        updateAccountUI(null);
+
+        console.log("已登出 Study Garden！");
+
+    } catch (error) {
+        console.error("Logout Error:", error);
+        alert("登出失敗，請稍後再試。");
+    }
+});
+
+
+// Theo dõi trạng thái tài khoản Firebase
+onAuthStateChanged(auth, (user) => {
+    updateAccountUI(user);
+});
+
+console.log("🌱 Study Garden Authentication 已啟動！");
+console.log("🌱 Account buttons ready!");
+
+
+
 // =====================================
 // STUDY GARDEN - 40 MOTIVATIONAL QUOTES
 // =====================================
